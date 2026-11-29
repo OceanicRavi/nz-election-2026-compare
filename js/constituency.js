@@ -14,17 +14,23 @@
   let electoratesData = null;
   let currentSelectedName = null;
 
-  function candidateCard(partyId, name) {
+  function candidateCard(partyId, name, winner) {
     const party = partyById[partyId];
     const logo = party ? `<img class="candidate-logo" src="${party.logo}" alt="${party.name}">` : "";
     const pc = party ? party.color : "#999";
     const partyName = party ? party.name : partyId;
+    const isWinner = winner && winner.partyId === partyId;
+    const badge = isWinner ? `<span class="winner-badge">Won</span>` : "";
+    const margin = isWinner && winner.margin != null
+      ? `<div class="electorate-margin">by ${winner.margin.toLocaleString()} votes</div>`
+      : "";
     return `
-      <div class="candidate-card" style="--pc:${pc}">
+      <div class="candidate-card ${isWinner ? "is-winner" : ""}" style="--pc:${pc}">
         ${logo}
         <div class="candidate-info">
-          <div class="name ${name ? "" : "none"}">${name || "No candidate listed"}</div>
+          <div class="name ${name ? "" : "none"}">${name || "No candidate listed"}${badge}</div>
           <div class="party-label">${partyName}</div>
+          ${margin}
         </div>
       </div>
     `;
@@ -39,8 +45,27 @@
 
   function renderCandidates(electorate) {
     const order = ["national", "labour", "green", "act", "nzfirst", "maori", "top"];
-    const cards = order.map((id) => candidateCard(id, electorate.candidates[id])).join("");
-    result.innerHTML = `<div class="candidate-grid">${cards}</div>`;
+    const winner = electorate.winner;
+    const cards = order.map((id) => candidateCard(id, electorate.candidates[id], winner)).join("");
+
+    let banner = "";
+    if (winner) {
+      const party = partyById[winner.partyId];
+      const partyName = party ? party.name : winner.partyId;
+      const marginText = winner.margin != null ? `by ${winner.margin.toLocaleString()} votes` : "margin not confirmed";
+      banner = `
+        <div class="kingmaker-card" style="border-left-color:${party ? party.color : "var(--accent)"};margin-bottom:1.2rem;">
+          ${party ? `<img class="kingmaker-logo" src="${party.logo}" alt="${partyName}">` : ""}
+          <div>
+            <div class="kingmaker-title">Winner</div>
+            <div class="kingmaker-name">${winner.candidate} — ${partyName}</div>
+            <p class="kingmaker-note">${marginText}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    result.innerHTML = `${banner}<div class="candidate-grid">${cards}</div>`;
   }
 
   function highlightMap(name) {
@@ -137,7 +162,10 @@
       select.appendChild(group);
     }
 
-    sourceEl.innerHTML = `Source: <a href="${electoratesData.sourceUrl}" target="_blank" rel="noopener">${electoratesData.source}</a>. ${electoratesData.note}`;
+    const resultsLink = electoratesData.resultsSourceUrl
+      ? ` Results: <a href="${electoratesData.resultsSourceUrl}" target="_blank" rel="noopener">${electoratesData.resultsSource}</a>.`
+      : "";
+    sourceEl.innerHTML = `Candidates: <a href="${electoratesData.sourceUrl}" target="_blank" rel="noopener">${electoratesData.source}</a>.${resultsLink} ${electoratesData.note}`;
 
     select.addEventListener("change", () => {
       const val = select.value;

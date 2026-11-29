@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-11-29T00:00:00+13:00",
+  "electionDate": "2026-11-07",
+  "resultsDeclaredDate": "2026-11-27",
+  "parliamentSize": 130,
+  "majorityThreshold": 66,
+  "overhangSeats": 10,
+  "overhangNote": "National +6 (won 40 electorates against a 34-seat party-vote entitlement), Te Pāti Māori +4 (won 5 electorates against a sub-1% party-vote entitlement).",
+  "turnoutPct": 77.2,
+  "enrolmentPct": 92.9,
+  "totalVotesCast": 2931604,
+  "specialVotes": 484865,
+  "headline": "Labour won the party vote. National won more seats. Nobody has a majority without The Opportunity Party.",
+  "parties": [
+    { "id": "labour", "votePct": 29.88, "votePctConfidence": "confirmed", "seats": 36, "electorateSeats": 22, "listSeats": 14, "bloc": "left" },
+    { "id": "national", "votePct": 28.35, "votePctConfidence": "confirmed", "seats": 40, "electorateSeats": 40, "listSeats": 0, "bloc": "right" },
+    { "id": "green", "votePct": 14.1, "votePctConfidence": "confirmed", "seats": 17, "electorateSeats": 3, "listSeats": 14, "bloc": "left" },
+    { "id": "act", "votePct": 10.5, "votePctConfidence": "estimated", "seats": 13, "electorateSeats": 1, "listSeats": 12, "bloc": "right" },
+    { "id": "nzfirst", "votePct": 9.8, "votePctConfidence": "confirmed", "seats": 12, "electorateSeats": 0, "listSeats": 12, "bloc": "right" },
+    { "id": "top", "votePct": 6.1, "votePctConfidence": "confirmed", "seats": 7, "electorateSeats": 0, "listSeats": 7, "bloc": "kingmaker" },
+    { "id": "maori", "votePct": 0.9, "votePctConfidence": "estimated", "seats": 5, "electorateSeats": 5, "listSeats": 0, "bloc": "left" }
+  ],
+  "blocs": [
+    { "id": "right", "label": "Incumbent coalition (National + ACT + NZ First)", "partyIds": ["national", "act", "nzfirst"], "seats": 65 },
+    { "id": "left", "label": "Opposition bloc (Labour + Green + Te Pāti Māori)", "partyIds": ["labour", "green", "maori"], "seats": 58 }
+  ],
+  "kingmaker": {
+    "partyId": "top",
+    "leaderName": "Qiulae Wong",
+    "seats": 7,
+    "mathNote": "Right bloc + TOP = 72 seats (a clear majority). Left bloc + TOP = 65 seats (still one short). TOP can only hand a majority to the right — despite Luxon having repeatedly ruled out working with TOP before the election."
+  },
+  "nightToFinalChanges": [
+    { "electorate": "Wairarapa", "from": "national", "to": "labour", "margin": 81, "note": "Flipped to Labour's Kieran McAnulty from National's Mike Butterick on specials; a recount has been floated given the margin." },
+    { "electorate": "Hamilton East", "from": "national", "to": "labour", "margin": 173, "note": "Flipped to Labour's Georgie Dansey from National's Ryan Hamilton; election-night margin was 456 before specials narrowed it." },
+    { "electorate": "Wellington Bays", "from": "labour", "to": "green", "margin": 1610, "note": "Green's Julie Anne Genter overtook Labour's Craig Renney, who led by 140 on election night." }
+  ],
+  "coalition": {
+    "status": "unresolved",
+    "statusLabel": "Talks ongoing — no agreement signed yet",
+    "asOf": "2026-11-29",
+    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. TOP leader Qiulae Wong is negotiating from a short list of non-negotiable 'bottom lines' and has not ruled out forcing a second election if no deal is reached.",
+    "mvp": {
+      "partyId": "top",
+      "personName": "Qiulae Wong",
+      "title": "TOP leader — the kingmaker",
+      "note": "Her 7 seats are the only mathematical path to a majority for either side, and every report on the talks frames them around her bottom lines rather than either major party's platform."
+    },
+    "conflicts": [
+      { "title": "The Paris Agreement", "description": "One of TOP's non-negotiable 'bottom lines' is reaffirming the Paris Agreement — directly at odds with ACT, which wants New Zealand to exit Paris or gut its emissions targets." },
+      { "title": "Winston Peters as Foreign Minister", "description": "Wong has explicitly ruled out TOP joining any government where NZ First's Winston Peters holds the Foreign Affairs portfolio — a role he's widely expected to seek again." },
+      { "title": "Full coalition vs. confidence-and-supply", "description": "Wong is keeping open a confidence-and-supply-only arrangement — Luxon stays PM, TOP stays outside Cabinet and isn't bound to back every bill — rather than joining a full coalition with portfolios." },
+      { "title": "The Finance portfolio", "description": "ACT's David Seymour wants Finance; Luxon has publicly said it will go to a National MP instead." },
+      { "title": "TOP's other bottom lines", "description": "A lobbying register, a $30,000 cap on political donations, phasing out bottom trawling, and a binding 10-year cross-party health plan — all listed by Wong as non-negotiable conditions for her support." }
+    ],
+    "portfolios": [
+      { "portfolio": "Finance", "status": "Contested", "note": "ACT's David Seymour wants it; National says it'll stay with a National MP." },
+      { "portfolio": "Foreign Affairs", "status": "Contested", "note": "NZ First's Winston Peters is the presumed pick, but TOP's Wong has vetoed him in this specific role as a condition of her support." },
+      { "portfolio": "Deputy PM / other senior roles", "status": "Unconfirmed", "note": "No portfolio allocations have been confirmed publicly for ACT, NZ First or TOP — all remain under negotiation." }
+    ],
+    "timeline": [
+      { "date": "2026-11-07", "text": "Election day." },
+      { "date": "2026-11-27", "text": "Official final results declared — the coalition's election-night 67 seats fell to 65, one short of a majority." },
+      { "date": "2026-11-27", "text": "TOP meets with National first; Wong asks all other parties to make their coalition demands public." },
+      { "date": "2026-11-28", "text": "Luxon says talks will be \"challenging\" and will take \"as long as it takes.\"" },
+      { "date": "2026-11-29", "text": "Wong declines to rule out forcing a second election if no agreement can be reached." }
+    ],
+    "sources": [
+      { "label": "RNZ — final results, coalition loses majority", "url": "https://www.rnz.co.nz/news/politics_election-2026/2820329/election-2026-final-results-coalition-loses-majority-another-election-possible" },
+      { "label": "The Spinoff — who won the 2026 election", "url": "https://thespinoff.co.nz/politics/27-11-2026/who-won-the-2026-nz-election" },
+      { "label": "NZ Herald — Wong won't budge on bottom lines", "url": "https://www.nzherald.co.nz/nz/politics/election-2026-qiulae-wong-says-opportunity-party-will-not-budge-on-coalition-bottom-lines/T3ARHJD3XFGNZN5CY66RCCA7EA/" },
+      { "label": "RNZ — what to expect from coalition talks", "url": "https://www.rnz.co.nz/news/politics_election-2026/2844966/national-needs-nz-first-act-and-opportunity-to-govern-here-s-what-to-expect-from-coalition-talks" },
+      { "label": "1News — what to expect from National's coalition talks", "url": "https://www.1news.co.nz/2026/11/28/what-can-we-expect-from-nationals-coalition-talks/" },
+      { "label": "elections.nz — 2026 official results", "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results" }
+    ]
+  }
+}

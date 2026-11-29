@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NZ Election 2026 — Compare the Parties Side by Side</title>
-<meta name="description" content="Compare all 7 major parties contesting the 2026 New Zealand general election across 27 policy domains — tax, housing, health, climate and more — explained simply, with live news, real polls, and manifesto-change tracking.">
+<title>NZ Election 2026 Results — Seats, Coalition Talks & Party Comparison</title>
+<meta name="description" content="The 2026 New Zealand general election is over. See the final seat count, who's forming government, the coalition sticking points — plus the full 27-domain comparison of all 7 parties' campaign promises.">
 <link rel="canonical" href="https://easyexplain.org/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#16202b">
@@ -16,13 +16,13 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NZ Compare 2026">
-<meta property="og:title" content="NZ Election 2026 — Compare the Parties Side by Side">
-<meta property="og:description" content="Know the parties. Understand the plan. Vote with confidence. Compare all 7 major NZ parties across 27 policy domains, explained simply.">
+<meta property="og:title" content="NZ Election 2026 Results — Seats, Coalition Talks & Party Comparison">
+<meta property="og:description" content="Labour won the party vote. National won more seats. Nobody has a majority without TOP. See the full results and coalition-talks breakdown.">
 <meta property="og:url" content="https://easyexplain.org/">
 <meta property="og:image" content="https://easyexplain.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NZ Election 2026 — Compare the Parties">
-<meta name="twitter:description" content="Know the parties. Understand the plan. Vote with confidence.">
+<meta name="twitter:title" content="NZ Election 2026 Results — Seats & Coalition Talks">
+<meta name="twitter:description" content="Labour won the party vote. National won more seats. Nobody has a majority without TOP.">
 <meta name="twitter:image" content="https://easyexplain.org/assets/og-image.png">
 
 <script type="application/ld+json">
@@ -43,9 +43,9 @@
   "startDate": "2026-11-07",
   "endDate": "2026-11-07",
   "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-  "eventStatus": "https://schema.org/EventScheduled",
+  "eventStatus": "https://schema.org/EventCompleted",
   "location": { "@type": "Country", "name": "New Zealand" },
-  "description": "The 2026 New Zealand general election, in which voters elect members of the House of Representatives.",
+  "description": "The 2026 New Zealand general election. Final results were declared 27 November 2026; coalition talks are ongoing.",
   "organizer": { "@type": "Organization", "name": "New Zealand Electoral Commission", "url": "https://vote.nz" }
 }
 </script>
@@ -54,8 +54,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "When is the 2026 New Zealand general election?", "acceptedAnswer": { "@type": "Answer", "text": "The 2026 New Zealand general election is scheduled for Saturday 7 November 2026." } },
-    { "@type": "Question", "name": "Which parties are contesting the 2026 election?", "acceptedAnswer": { "@type": "Answer", "text": "Seven parties are compared in detail: National, Labour, the Green Party, ACT, NZ First, Te Pati Maori, and The Opportunity Party (TOP). In total, 17 parties are registered with the Electoral Commission for 2026." } },
+    { "@type": "Question", "name": "When was the 2026 New Zealand general election, and who won?", "acceptedAnswer": { "@type": "Answer", "text": "The 2026 New Zealand general election was held Saturday 7 November 2026. Final results (declared 27 November 2026) gave Labour the party vote (29.88%) but National the most seats (40) due to overhang. No bloc has a majority on its own — The Opportunity Party (TOP), entering Parliament for the first time with 7 seats, holds the balance of power." } },
+    { "@type": "Question", "name": "Which parties are in the 2026 Parliament?", "acceptedAnswer": { "@type": "Answer", "text": "Seven parties: National (40 seats), Labour (36), Green (17), ACT (13), NZ First (12), The Opportunity Party (7), and Te Pāti Māori (5) — 130 seats in total." } },
     { "@type": "Question", "name": "How do I find out which electorate I'm in, and who's standing?", "acceptedAnswer": { "@type": "Answer", "text": "Use this site's electorate candidate lookup, or check the Electoral Commission's own tool at vote.nz for the definitive, address-based result." } },
     { "@type": "Question", "name": "Is this website affiliated with the Electoral Commission or any political party?", "acceptedAnswer": { "@type": "Answer", "text": "No. This is an independent, non-partisan educational project, not affiliated with the New Zealand Electoral Commission or any political party." } },
     { "@type": "Question", "name": "How often is the information on this site updated?", "acceptedAnswer": { "@type": "Answer", "text": "A bot checks party policy pages and pulls fresh election news automatically every 2 hours. Published opinion polls are refreshed periodically by hand." } }
@@ -75,24 +75,25 @@
     </a>
 
     <nav class="main-nav" aria-label="Primary">
+      <a href="#results-anchor">Results</a>
+      <a href="#coalition-anchor">Coalition Watch</a>
       <a href="#matrix-anchor">Compare</a>
-      <a href="#polls-anchor">Polls</a>
       <a href="#news-anchor">News</a>
-      <a href="#manifesto-anchor">Manifesto Watch</a>
-      <a href="#match-anchor">Find Your Match</a>
       <a href="constituency">My Electorate</a>
     </nav>
 
-    <a class="header-cta" href="#matrix-anchor">Compare now</a>
+    <a class="header-cta" href="#results-anchor">See results</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="#results-anchor">Results</a>
+    <a href="#coalition-anchor">Coalition Watch</a>
     <a href="#matrix-anchor">Compare</a>
     <a href="#polls-anchor">Polls</a>
     <a href="#news-anchor">News</a>
-    <a href="#manifesto-anchor">Manifesto Watch</a>
+    <a href="#manifesto-anchor">Manifesto Watch (archived)</a>
     <a href="#match-anchor">Find Your Match</a>
     <a href="constituency">My Electorate</a>
     <a href="#suggest-anchor">Suggest a row</a>
@@ -105,12 +106,12 @@
   </div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="hero-eyebrow">NZ Election 2026 · Non-partisan comparison</p>
-    <h1>Know the parties. Understand the plan.<br><em>Vote with confidence.</em></h1>
-    <p class="hero-sub">Every policy explained like you're 15 — then the real detail underneath. Live news, real polls, and manifesto-change tracking, updated automatically.</p>
+    <p class="hero-eyebrow">NZ Election 2026 · Final results · 27 November 2026</p>
+    <h1>The election's over.<br><em id="resultsHeadline">Here's what happened.</em></h1>
+    <p class="hero-sub">Thanks for using this site to get ready to vote. Here's the final result, who's trying to form government, and — unchanged — every party's campaign promises, so you can hold them to it.</p>
     <div class="hero-ctas">
-      <a class="btn btn-primary" href="#matrix-anchor">Compare all 7 parties →</a>
-      <a class="btn btn-ghost" href="#match-anchor">Find your match</a>
+      <a class="btn btn-primary" href="#results-anchor">See the final result →</a>
+      <a class="btn btn-ghost" href="#coalition-anchor">Coalition talks</a>
     </div>
   </div>
   <p class="hero-credit">Aoraki/Mt Cook sunrise — <a href="https://commons.wikimedia.org/wiki/File:Mueller_Hut_with_Mt_Sefton_and_Aoraki_(Mt_Cook)_during_the_sunrise.jpg" target="_blank" rel="noopener">Michal Klajban</a>, CC BY-SA 4.0</p>
@@ -120,11 +121,53 @@
 
 <main id="main">
 
+  <section class="block" id="results-anchor">
+    <div class="section-head">
+      <p class="kicker">Final results · declared 27 November 2026</p>
+      <h2>How the seats fell</h2>
+      <p id="coalitionSummary">Loading the final result…</p>
+    </div>
+
+    <div class="stat-row" id="resultsStats"></div>
+
+    <div class="seat-chart-wrap">
+      <div class="seat-chart" id="seatChart"></div>
+      <div class="seat-legend" id="seatLegend"></div>
+    </div>
+
+    <div class="bloc-math" id="blocMath"></div>
+    <div class="kingmaker-card" id="kingmakerCard"></div>
+
+    <div style="margin-top:1.6rem;">
+      <p class="kicker" style="margin-bottom:.5rem;">What changed after special votes</p>
+      <div class="flip-list" id="flipList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="coalition-anchor">
+    <div class="section-head">
+      <p class="kicker">Status: <span id="coalitionStatusBadge">Loading…</span></p>
+      <h2>Coalition Watch</h2>
+      <p>Who's negotiating with whom, what they're stuck on, and who holds the power to decide it.</p>
+    </div>
+
+    <h3 style="font-size:1rem;margin-bottom:.4rem;">The sticking points</h3>
+    <div class="conflict-list" id="conflictList"></div>
+
+    <h3 style="font-size:1rem;margin:1.6rem 0 .4rem;">Ministerial portfolios in play</h3>
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+
+    <h3 style="font-size:1rem;margin:1.6rem 0 .4rem;">Timeline so far</h3>
+    <ol class="coalition-timeline" id="coalitionTimeline"></ol>
+
+    <div class="live-links" id="coalitionSources" style="margin-top:1.4rem;"></div>
+  </section>
+
   <section class="block" id="matrix-anchor">
     <div class="section-head">
-      <p class="kicker">The full comparison</p>
-      <h2>Compare the parties</h2>
-      <p>Pick a party and scroll through all 27 policy domains (or toggle several side by side on a bigger screen), and tap "Explain simply" on any row for a plain-English analogy — it's there to help the idea click, not a literal description of the policy, so don't take it word for word.</p>
+      <p class="kicker">What everyone promised</p>
+      <h2>Compare the parties' campaign promises</h2>
+      <p>The vote's done, but this record of what each party campaigned on is kept exactly as it was — bookmark it to check what they said against what they actually do in government. Pick a party and scroll through all 27 policy domains, and tap "Explain simply" on any row for a plain-English analogy — it's there to help the idea click, not a literal description of the policy, so don't take it word for word.</p>
     </div>
 
     <div class="matrix-controls" id="partyToggles" role="group" aria-label="Toggle parties shown in the comparison"></div>
@@ -170,9 +213,9 @@
 
   <section class="block" id="poll-anchor">
     <div class="section-head">
-      <p class="kicker">Just for fun</p>
-      <h2>Which way are you leaning?</h2>
-      <p>A casual, anonymous straw poll — not a scientific survey. One vote per browser; change your mind any time.</p>
+      <p class="kicker">How our readers leaned</p>
+      <h2>Our final straw poll</h2>
+      <p>A casual, anonymous straw poll from readers of this site during the campaign — not a scientific survey, and not the real result (see "How the seats fell" above for that). Kept open as a curiosity, not a prediction.</p>
     </div>
     <div class="poll-card card">
       <div class="poll-options" id="pollOptions"></div>
@@ -229,9 +272,9 @@
 
   <section class="block" id="manifesto-anchor">
     <div class="section-head">
-      <p class="kicker">Keeping everyone honest</p>
+      <p class="kicker">Archived campaign record</p>
       <h2>Manifesto watch</h2>
-      <p>A bot checks each party's official policy page every 2 hours and flags when it changes. It tracks <em>that</em> something changed, not what — always read the source.</p>
+      <p>During the campaign, a bot checked each party's official policy page every 2 hours and flagged when it changed. Kept here as a record of how much (or little) each party's platform shifted — it tracks <em>that</em> something changed, not what.</p>
     </div>
     <div class="manifesto-grid" id="manifestoGrid"></div>
     <p class="feed-meta" id="manifestoMeta"></p>
@@ -250,7 +293,7 @@
     <div class="section-head">
       <p class="kicker">Live, auto-refreshed every 2 hours</p>
       <h2>Developing movements</h2>
-      <p>Pulled automatically from RNZ and Beehive.govt.nz. For live social updates, use the link below — this page can't pull from X/Twitter directly.</p>
+      <p>Pulled automatically from RNZ and Beehive.govt.nz, now mostly tracking coalition-talks developments. For live social updates, use the link below — this page can't pull from X/Twitter directly.</p>
     </div>
     <ol class="news-list" id="newsList"></ol>
     <p class="feed-meta" id="newsMeta"></p>
@@ -269,16 +312,20 @@
     </div>
     <div class="faq-list">
       <details class="faq-item">
-        <summary>When is the 2026 New Zealand general election?</summary>
-        <p>The 2026 New Zealand general election is scheduled for <strong>Saturday 7 November 2026</strong>. Advance voting typically opens around two weeks before election day.</p>
+        <summary>When was the 2026 New Zealand general election, and who won?</summary>
+        <p>The 2026 New Zealand general election was held <strong>Saturday 7 November 2026</strong>. Final results were declared <strong>27 November 2026</strong>: Labour won the party vote (29.88%) but National won more seats (40) due to overhang. See "How the seats fell" above for the full breakdown — nobody has a majority without The Opportunity Party.</p>
       </details>
       <details class="faq-item">
-        <summary>Which parties are contesting the 2026 election?</summary>
-        <p>Seven parties are compared in full detail on this page: National, Labour, the Green Party, ACT, NZ First, Te Pāti Māori, and The Opportunity Party (TOP). In total, <strong>17 parties</strong> are registered with the Electoral Commission for 2026 — see "Also on the ballot" above for the other ten.</p>
+        <summary>Who's forming the government?</summary>
+        <p>Still being decided — see "Coalition Watch" above for the latest. National, ACT and NZ First (65 seats) are negotiating with The Opportunity Party (7 seats), which holds the balance of power and can only hand a majority to that side, not to Labour's bloc.</p>
       </details>
       <details class="faq-item">
-        <summary>How do I find out which electorate I'm in, and who's standing?</summary>
-        <p>Use our <a href="constituency">electorate candidate lookup</a> for a quick answer, or check the Electoral Commission's own tool at <a href="https://vote.nz/enrol-and-check-my-enrolment/check-or-update-enrolment/" target="_blank" rel="noopener">vote.nz</a> for the definitive, address-based result.</p>
+        <summary>Which parties made it into the 2026 Parliament?</summary>
+        <p>Seven parties, compared in full detail on this page: National (40 seats), Labour (36), Green (17), ACT (13), NZ First (12), The Opportunity Party (7), and Te Pāti Māori (5) — 130 seats in total. In total, <strong>17 parties</strong> were registered with the Electoral Commission for 2026 — see "Also on the ballot" above for the other ten.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I find out who won in my electorate?</summary>
+        <p>Use our <a href="constituency">electorate results lookup</a> to see who won and by what margin in any of the 71 electorates, or check the Electoral Commission's own site at <a href="https://vote.nz" target="_blank" rel="noopener">vote.nz</a> for the official record.</p>
       </details>
       <details class="faq-item">
         <summary>Is this website affiliated with the Electoral Commission or any political party?</summary>
@@ -315,9 +362,10 @@
 
 <footer>
   <div class="wrap">
-    <p class="footer-disclaimer">This is an independent side project built to help people understand the parties — not affiliated with any political party, candidate, or organisation (including the Electoral Commission). The data here is hand-curated and bot-assisted, and can contain mistakes, so please do your own research before voting. The "Explain simply" analogies are just analogies to help the policy click — a simplified comparison, not a literal description of what any party is proposing. Spotted an error or have an idea to make this better? <a href="#suggest-anchor">I'd love your feedback</a>.</p>
+    <p class="footer-disclaimer">This is an independent side project built to help people understand the parties — not affiliated with any political party, candidate, or organisation (including the Electoral Commission). The data here is hand-curated and bot-assisted, and can contain mistakes, so please do your own research. The "Explain simply" analogies are just analogies to help the policy click — a simplified comparison, not a literal description of what any party proposed. Spotted an error? <a href="#suggest-anchor">I'd love your feedback</a>.</p>
     <p>Leader avatars are illustrated, not photos — policy summaries are simplified for comparison and education.</p>
-    <p><a href="find-your-match">Find your match →</a> &nbsp;·&nbsp; <a href="constituency">Find your electorate's candidates →</a> &nbsp;·&nbsp; <a href="#faq-anchor">FAQ →</a> &nbsp;·&nbsp; <a href="media-kit">Press & media kit →</a></p>
+    <p><a href="find-your-match">Find your match →</a> &nbsp;·&nbsp; <a href="constituency">Find your electorate's result →</a> &nbsp;·&nbsp; <a href="#faq-anchor">FAQ →</a> &nbsp;·&nbsp; <a href="media-kit">Press & media kit →</a></p>
+    <p style="margin-top:.6rem;font-weight:700;">Thanks for using this site to get ready for the 2026 election — see you next time! 👋</p>
   </div>
 </footer>
 
@@ -328,5 +376,6 @@
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 <script src="js/match.js"></script>
+<script src="js/results.js"></script>
 </body>
 </html>
