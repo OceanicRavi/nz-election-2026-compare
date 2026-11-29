@@ -19,14 +19,46 @@
     const el = document.getElementById("resultsStats");
     if (!el) return;
     const tiles = [
-      { num: data.parliamentSize, label: "seats in Parliament" },
-      { num: data.majorityThreshold, label: "needed to govern" },
-      { num: `+${data.overhangSeats}`, label: "overhang seats" },
-      { num: fmtPct(data.turnoutPct), label: "voter turnout" },
+      {
+        num: data.parliamentSize,
+        label: "seats in Parliament",
+        help: "Normally 120. It's bigger this time because of the overhang seats explained below — every seat still counts the same when it comes to voting on laws.",
+      },
+      {
+        num: data.majorityThreshold,
+        label: "needed to govern",
+        help: "Half of all the seats, plus one. Whoever can get a group of parties to add up to at least this many votes in Parliament gets to form the government.",
+      },
+      {
+        num: `+${data.overhangSeats}`,
+        label: "overhang seats",
+        help: `Under MMP, a party's total seats are normally set by its share of the party vote. But if a party wins more local electorate seats outright than that share would normally earn it, it keeps all of them anyway — those "extra" seats don't get taken off anyone else, they just get added on top. That makes Parliament bigger than its usual 120 seats for this term. This time it happened to National (+${data.overhangNote?.match(/National \+(\d+)/)?.[1] ?? "6"}) and Te Pāti Māori (+${data.overhangNote?.match(/Māori \+(\d+)/)?.[1] ?? "4"}), because both won more electorate races than their party vote alone would have earned them.`,
+      },
+      {
+        num: fmtPct(data.turnoutPct),
+        label: "voter turnout",
+        help: "The share of enrolled voters who actually cast a vote. The rest were enrolled but didn't vote, for whatever reason.",
+      },
     ];
     el.innerHTML = tiles
-      .map((t) => `<div class="stat-tile"><span class="stat-num">${t.num}</span><span class="stat-label">${t.label}</span></div>`)
+      .map(
+        (t, i) => `
+        <div class="stat-tile">
+          <span class="stat-num">${t.num}</span>
+          <span class="stat-label">${t.label}${t.help ? ` <button type="button" class="stat-help-btn" data-stat="${i}" aria-expanded="false" aria-label="What does this mean?">?</button>` : ""}</span>
+          ${t.help ? `<div class="stat-help-box analogy-box" id="statHelp${i}">${t.help}</div>` : ""}
+        </div>`
+      )
       .join("");
+
+    el.querySelectorAll(".stat-help-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const box = document.getElementById(`statHelp${btn.dataset.stat}`);
+        if (!box) return;
+        const show = box.classList.toggle("show");
+        btn.setAttribute("aria-expanded", String(show));
+      });
+    });
   }
 
   function renderSeatChart(data) {
