@@ -22,6 +22,53 @@
   const R2 = (v) => Math.round(v * 100) / 100;
   let plan = {};
 
+  /* ---------- Tooltips: every [data-tip] button, everywhere ---------- */
+  function info(tip) {
+    return `<button type="button" class="info-btn" data-tip="${String(tip).replace(/"/g, "&quot;")}" aria-expanded="false" aria-label="What does this mean?">?</button>`;
+  }
+  function initTooltips() {
+    const host = document.querySelector(".learn-app");
+    if (!host) return;
+    let tip = host.querySelector(".info-tip");
+    if (!tip) {
+      tip = document.createElement("div");
+      tip.className = "info-tip";
+      tip.setAttribute("role", "tooltip");
+      host.appendChild(tip);
+    }
+    function closeAll() {
+      tip.classList.remove("show");
+      host.querySelectorAll('.info-btn[aria-expanded="true"]').forEach((b) => b.setAttribute("aria-expanded", "false"));
+    }
+    function openFor(btn) {
+      tip.textContent = btn.dataset.tip;
+      tip.classList.add("show");
+      const r = btn.getBoundingClientRect();
+      const tw = tip.offsetWidth || 280, th = tip.offsetHeight || 40;
+      let left = r.left + r.width / 2 - tw / 2;
+      left = Math.max(8, Math.min(left, window.innerWidth - tw - 8));
+      let top = r.bottom + 8;
+      if (top + th > window.innerHeight - 8) top = r.top - th - 8;
+      tip.style.left = left + "px";
+      tip.style.top = top + "px";
+      btn.setAttribute("aria-expanded", "true");
+    }
+    host.addEventListener("click", (e) => {
+      const btn = e.target.closest(".info-btn");
+      if (btn) {
+        const wasOpen = btn.getAttribute("aria-expanded") === "true";
+        closeAll();
+        if (!wasOpen) openFor(btn);
+        e.stopPropagation();
+        return;
+      }
+      if (!e.target.closest(".info-tip")) closeAll();
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+    window.addEventListener("scroll", closeAll, { passive: true });
+    window.addEventListener("resize", closeAll);
+  }
+
   const stations = [
     { n: "Scanner", k: "trader-scanner", s: "Finds stocks to watch", what: "Looks through thousands of US stocks and keeps the few whose chart is doing something interesting, like breaking above its first 15 minutes of trading.", say: "/trader-scanner find opening-range breakouts", look: "A short watchlist of tickers (TSLA, AAPL…). You don't trade them all. It's a shortlist to look at." },
     { n: "News", k: "trader-news", s: "Why is it moving?", what: "Pulls headlines and official company filings for your watchlist and tags them: earnings, deals, analyst calls.", say: "/trader-news any news on TSLA", look: "Earnings reports and big headlines can flip a chart in seconds. If a company reports today, many beginners skip it." },
@@ -81,15 +128,15 @@
     plan = { E, stop, target, H, L, risk, q };
     $("shares").textContent = q + (q === 1 ? " share" : " shares");
     const rows = [
-      ["Cost", money(q * E)],
-      ["Stop-loss", money(stop)],
-      ["Target", money(target)],
-      ["Risk per share", money(Math.max(0, risk))],
-      ["Lose at the stop", money(q * Math.max(0, risk))],
-      ["Win at the target", money(q * tm * Math.max(0, risk))],
-      ["Limit that decided it", lim[0][0]],
+      ["Cost", money(q * E), "Shares × buy price — what you'd actually spend to open this position."],
+      ["Stop-loss", money(stop), "The exact price where this trade exits automatically if it goes wrong."],
+      ["Target", money(target), "The exact price where this trade would take profit."],
+      ["Risk per share", money(Math.max(0, risk)), "How much you lose on ONE share if the stop is hit: buy price minus stop price."],
+      ["Lose at the stop", money(q * Math.max(0, risk)), "Your total dollar loss if every share sells at the stop price."],
+      ["Win at the target", money(q * tm * Math.max(0, risk)), "Your total dollar profit if every share sells at the target price."],
+      ["Limit that decided it", lim[0][0], "Of 4 safety limits (your max loss, your cash buffer, a 75% position cap, and a $4,000 max order), this is the tightest one — it's why you can't buy more."],
     ];
-    $("rows").innerHTML = rows.map((r) => `<span>${r[0]}</span><span>${r[1]}</span>`).join("");
+    $("rows").innerHTML = rows.map((r) => `<span>${r[0]}${info(r[2])}</span><span>${r[1]}</span>`).join("");
     const v = $("verdict");
     if (why.length) { v.className = "verdict block"; v.textContent = "BLOCK: " + why[0]; }
     else { v.className = "verdict pass"; v.textContent = `PASS: ${q} shares, worst case about ${money(q * risk)} if the stop fills at the stop.`; }
@@ -174,10 +221,15 @@
     };
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const f = (d) => d.toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
-    const items = [["Market opens", 9, 30], ["Earliest entry (skill rule)", 9, 45], ["Sell everything by", 15, 55], ["Market closes", 16, 0]];
+    const items = [
+      ["Market opens", 9, 30, "This is the only time you can buy or sell at all — nothing works before this on a real exchange."],
+      ["Earliest entry (skill rule)", 9, 45, "The skill waits a full 15 minutes after the open before looking for a breakout, so the first wild swings settle down first."],
+      ["Sell everything by", 15, 55, "Day traders close every position before this time so nothing is held overnight, where news or other markets could cause a gap."],
+      ["Market closes", 16, 0, "After this, the stock can't be bought or sold again until the next trading day (ignoring riskier, thinner after-hours trading)."],
+    ];
     $("clock").innerHTML =
       items
-        .map((i) => `<div><span class="note">${i[0]}</span><b>${f(at(i[1], i[2]))}</b><span class="note">${i[1] > 12 ? i[1] - 12 : i[1]}:${String(i[2]).padStart(2, "0")} ${i[1] >= 12 ? "pm" : "am"} in New York</span></div>`)
+        .map((i) => `<div><span class="note">${i[0]}${info(i[3])}</span><b>${f(at(i[1], i[2]))}</b><span class="note">${i[1] > 12 ? i[1] - 12 : i[1]}:${String(i[2]).padStart(2, "0")} ${i[1] >= 12 ? "pm" : "am"} in New York</span></div>`)
         .join("") +
       `<p class="note" style="grid-column:1/-1;margin:0">Your time zone: ${tz}. Closed on weekends and US holidays.</p>`;
   }
@@ -199,13 +251,275 @@
   const glossEl = $("gloss");
   if (glossEl) glossEl.innerHTML = words.map((w) => `<div><dt>${w[0]}</dt><dd>${w[1]}</dd></div>`).join("");
 
+  /* ---------- Pattern-spotting gallery (hand-drawn, deterministic
+     textbook shapes — not real stocks, just clear illustrations) ---------- */
+  const patterns = [
+    {
+      tag: "good", tagLabel: "Promising",
+      title: "Clean opening-range breakout",
+      points: Array.from({ length: 40 }, (_, i) => (i < 24 ? 0.42 + Math.sin(i * 0.8) * 0.04 : 0.42 + (i - 23) * 0.022)),
+      why: "Price sits quietly in a range, then breaks clearly above it. That gives an obvious entry (just above the range) and an obvious stop (back inside it) — exactly what the Scanner and Entry skills watch for.",
+    },
+    {
+      tag: "good", tagLabel: "Promising",
+      title: "Flag after a strong move",
+      points: Array.from({ length: 40 }, (_, i) => (i < 10 ? 0.15 + i * 0.065 : i < 28 ? 0.8 - Math.sin((i - 10) * 0.5) * 0.05 : 0.78 + (i - 28) * 0.018)),
+      why: "A sharp rise, then a small calm pause or drift sideways (the 'flag'), before continuing. The pause shows buyers catching their breath, not fleeing — often a safer entry than chasing the first spike.",
+    },
+    {
+      tag: "caution", tagLabel: "Tempting but risky",
+      title: "Oversold bounce",
+      points: Array.from({ length: 40 }, (_, i) => (i < 20 ? 0.8 - i * 0.027 : 0.26 + (i - 20) * 0.012)),
+      why: "A sharp drop followed by a small bounce. It's tempting to buy because it \"feels cheap\" — but catching a falling stock is one of the riskiest beginner mistakes. There's no level yet that says the fall is actually over.",
+    },
+    {
+      tag: "bad", tagLabel: "Avoid",
+      title: "Choppy, no clear direction",
+      points: Array.from({ length: 40 }, (_, i) => 0.5 + Math.sin(i * 0.9) * 0.14 + Math.sin(i * 2.4) * 0.06),
+      why: "Price just wanders sideways with no real trend. There's no sensible place to put a stop that isn't right in the middle of the noise — if you can't draw a clean line, there's no edge here.",
+    },
+    {
+      tag: "bad", tagLabel: "Avoid",
+      title: "Gap down at the open",
+      points: Array.from({ length: 40 }, (_, i) => (i === 0 ? 0.7 : i < 3 ? 0.4 : 0.4 - (i - 3) * 0.004 + Math.sin(i) * 0.02)),
+      why: "The stock opens sharply below yesterday's close (the break in the line) — usually news-driven and unpredictable. Many experienced traders skip gapped stocks entirely rather than guess which way they'll keep moving.",
+    },
+    {
+      tag: "bad", tagLabel: "Avoid",
+      title: "Meme-style vertical spike",
+      points: Array.from({ length: 40 }, (_, i) => (i < 24 ? 0.25 + Math.sin(i * 0.6) * 0.03 : i < 29 ? 0.25 + (i - 23) * 0.14 : 0.95 - (i - 28) * 0.06)),
+      why: "A sudden vertical jump, almost always followed by an equally sudden crash. Buying into a spike like this is pure FOMO — by the time it looks exciting, the move that made it exciting is usually already over.",
+    },
+  ];
+
+  function miniSparkline(points, colorVar) {
+    const W = 300, H = 110, pad = 6;
+    const lo = Math.min(...points), hi = Math.max(...points);
+    const X = (i) => pad + (i * (W - pad * 2)) / (points.length - 1);
+    const Y = (v) => pad + ((hi - v) / (hi - lo || 1)) * (H - pad * 2);
+    const d = points.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="${colorVar}" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+  }
+
+  function renderPatternGallery() {
+    const el = $("patternGrid");
+    if (!el) return;
+    const colorByTag = { good: "var(--green)", caution: "var(--amber)", bad: "var(--red)" };
+    el.innerHTML = patterns
+      .map(
+        (p) => `
+        <div class="pattern-card">
+          <span class="pattern-tag ${p.tag}">${p.tagLabel}</span>
+          <h3 style="margin:0;">${p.title}</h3>
+          <div class="fig2">${miniSparkline(p.points, colorByTag[p.tag])}</div>
+          <p class="note">${p.why}</p>
+        </div>`
+      )
+      .join("");
+  }
+
+  /* ---------- Practice simulator: fake stock, fake cash, live ticks.
+     Pure client-side random walk — no real tickers, no real data. ---------- */
+  const tickers = [
+    { id: "zoop", name: "ZOOP", base: 48.2, vol: 0.55, desc: "Fast mover — big swings, higher risk" },
+    { id: "gran", name: "GRAN", base: 132.1, vol: 0.15, desc: "Steady climber — small, fairly reliable moves" },
+    { id: "wave", name: "WAVE", base: 21.75, vol: 0.3, desc: "Choppy — hard to read, moves sideways" },
+    { id: "glow", name: "GLOW", base: 9.4, vol: 0.9, desc: "Meme-style spikes — can jump suddenly either way" },
+    { id: "grit", name: "GRIT", base: 64.0, vol: 0.08, desc: "Slow and boring — barely moves" },
+  ];
+  let simTickerId = null;
+  let simState = null;
+  let simTimerId = null;
+
+  function tickTime(i) {
+    const mins = 9 * 60 + 30 + i * 5;
+    const h = Math.floor(mins / 60), m = mins % 60;
+    const h12 = h > 12 ? h - 12 : h;
+    return `${h12}:${String(m).padStart(2, "0")} ${h >= 12 ? "pm" : "am"}`;
+  }
+
+  function renderTickerGrid() {
+    const el = $("tickerGrid");
+    if (!el) return;
+    el.innerHTML = tickers
+      .map((t) => `<button type="button" class="ticker-btn" data-tk="${t.id}" aria-pressed="${t.id === simTickerId}"><b>${t.name}</b><span>${t.desc}</span></button>`)
+      .join("");
+    el.querySelectorAll("[data-tk]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        simTickerId = btn.dataset.tk;
+        el.querySelectorAll("[data-tk]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tk === simTickerId)));
+        const t = tickers.find((x) => x.id === simTickerId);
+        $("simPickNote").textContent = `${t.name} picked — $${t.base.toFixed(2)} to start. Set your cash and go.`;
+      });
+    });
+  }
+
+  function simDrawChart() {
+    const svg = $("simChart");
+    if (!svg || !simState) return;
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 200;
+    if (!W || !H) return;
+    const hist = simState.history;
+    const lo = Math.min(...hist) * 0.98, hi = Math.max(...hist) * 1.02;
+    const pad = { l: 10, r: 10, t: 14, b: 14 };
+    const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / Math.max(1, 77);
+    const Y = (v) => pad.t + ((hi - v) / (hi - lo || 1)) * (H - pad.t - pad.b);
+    const d = hist.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    const avgLine = simState.shares > 0
+      ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(simState.avgCost)}" y2="${Y(simState.avgCost)}" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${pad.l + 4}" y="${Y(simState.avgCost) - 5}" style="fill:var(--blue);font-weight:600;font-size:12px">your avg cost ${simState.avgCost.toFixed(2)}</text>`
+      : "";
+    svg.innerHTML = `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="${X(hist.length - 1)}" cy="${Y(hist[hist.length - 1])}" r="4.5" fill="var(--blue)"/>
+      ${avgLine}`;
+  }
+
+  function simUpdateStats() {
+    if (!simState) return;
+    const price = simState.history[simState.history.length - 1];
+    const equity = simState.cash + simState.shares * price;
+    const unreal = simState.shares * (price - simState.avgCost);
+    const ret = ((equity - simState.startCash) / simState.startCash) * 100;
+    const stats = [
+      ["Price", "$" + price.toFixed(2)],
+      ["Shares held", String(simState.shares)],
+      ["Cash left", money(simState.cash)],
+      ["Unrealized P&L", (unreal >= 0 ? "+" : "") + money(unreal)],
+      ["Total equity", money(equity)],
+      ["Return so far", (ret >= 0 ? "+" : "") + ret.toFixed(1) + "%"],
+    ];
+    $("simStats").innerHTML = stats.map((s) => `<div><span class="note">${s[0]}</span><b>${s[1]}</b></div>`).join("");
+    $("simClock").textContent = tickTime(simState.tick);
+  }
+
+  function simLog(text) {
+    const el = $("simLog");
+    const row = document.createElement("div");
+    row.innerHTML = `<span>${tickTime(simState.tick)}</span><b>${text}</b>`;
+    el.prepend(row);
+  }
+
+  function startSession() {
+    if (!simTickerId) { $("simPickNote").textContent = "Pick a stock above first."; return; }
+    const ticker = tickers.find((t) => t.id === simTickerId);
+    const startCash = Math.max(100, +$("simCash").value || 5000);
+    simState = { ticker, startCash, cash: startCash, shares: 0, avgCost: 0, realized: 0, tick: 0, history: [ticker.base], tradeCount: 0, wins: 0, losses: 0 };
+    $("simTickerName").textContent = `${ticker.name} — ${ticker.desc}`;
+    $("simLive").classList.add("running");
+    $("simSummary").style.display = "none";
+    $("simLog").innerHTML = "";
+    $("simMsg").textContent = "";
+    $("simQty").value = 1;
+    $("simBuy").disabled = false;
+    $("simSell").disabled = false;
+    $("simQty").disabled = false;
+    simUpdateStats();
+    simDrawChart();
+    if (simTimerId) clearInterval(simTimerId);
+    simTimerId = setInterval(simTick, 1100);
+  }
+
+  function simTick() {
+    if (!simState) return;
+    simState.tick++;
+    if (simState.tick > 77) { endSession(); return; }
+    const price = simState.history[simState.history.length - 1];
+    const vol = simState.ticker.vol;
+    const z = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
+    const next = Math.max(0.5, price * (1 + z * (vol / 100)));
+    simState.history.push(next);
+    simUpdateStats();
+    simDrawChart();
+  }
+
+  function simBuy() {
+    if (!simState) return;
+    const qty = Math.max(1, Math.floor(+$("simQty").value || 1));
+    const price = simState.history[simState.history.length - 1];
+    const cost = qty * price;
+    if (cost > simState.cash) { $("simMsg").textContent = `Not enough cash — that would cost ${money(cost)}.`; return; }
+    simState.avgCost = (simState.avgCost * simState.shares + price * qty) / (simState.shares + qty);
+    simState.shares += qty;
+    simState.cash -= cost;
+    simState.tradeCount++;
+    $("simMsg").textContent = "";
+    simLog(`Bought ${qty} @ $${price.toFixed(2)}`);
+    simUpdateStats();
+    simDrawChart();
+  }
+
+  function simSellAll() {
+    if (!simState || simState.shares <= 0) { $("simMsg").textContent = "You don't hold any shares to sell."; return; }
+    const price = simState.history[simState.history.length - 1];
+    const proceeds = simState.shares * price;
+    const gain = simState.shares * (price - simState.avgCost);
+    if (gain >= 0) simState.wins++; else simState.losses++;
+    simState.realized += gain;
+    simLog(`Sold ${simState.shares} @ $${price.toFixed(2)} (${gain >= 0 ? "+" : ""}${money(gain)})`);
+    simState.cash += proceeds;
+    simState.shares = 0;
+    simState.avgCost = 0;
+    $("simMsg").textContent = "";
+    simUpdateStats();
+    simDrawChart();
+  }
+
+  function endSession() {
+    if (!simState) return;
+    if (simTimerId) { clearInterval(simTimerId); simTimerId = null; }
+    if (simState.shares > 0) {
+      simLog(`Auto-sold at close (3:55pm rule)`);
+      simSellAll();
+    }
+    $("simBuy").disabled = true;
+    $("simSell").disabled = true;
+    $("simQty").disabled = true;
+    const price = simState.history[simState.history.length - 1];
+    const equity = simState.cash;
+    const retDollar = equity - simState.startCash;
+    const retPct = (retDollar / simState.startCash) * 100;
+    const lessons = [];
+    if (simState.tradeCount === 0) lessons.push("You watched without trading at all — that's a perfectly good first practice run. Not trading is itself a valid decision.");
+    if (simState.tradeCount > 0 && retPct < 0) lessons.push("You finished down this round — that happens, including on setups that looked fine going in. This is exactly why position sizing (the calculator above) matters more than any single trade's outcome.");
+    if (simState.tradeCount > 0 && retPct >= 0) lessons.push("A winning pretend day is a nice feeling, but one lucky run proves very little. Compare this to the odds you saw in the Time Machine demo — a strategy needs an edge over many trades, not one good result.");
+    if (simState.tradeCount >= 4) lessons.push("You traded quite a few times in one short session — in real trading, each trade usually carries a real cost (the spread), which eats into results exactly like rule 5 in the lessons below.");
+    $("simSummary").style.display = "block";
+    $("simSummary").innerHTML = `
+      <h3>Session over — here's how it went</h3>
+      <div class="rows">
+        <span>Started with</span><span>${money(simState.startCash)}</span>
+        <span>Ended with</span><span>${money(equity)}</span>
+        <span>Return</span><span>${retDollar >= 0 ? "+" : ""}${money(retDollar)} (${retPct >= 0 ? "+" : ""}${retPct.toFixed(1)}%)</span>
+        <span>Trades made</span><span>${simState.tradeCount}</span>
+        <span>Wins / losses</span><span>${simState.wins} / ${simState.losses}</span>
+      </div>
+      <p class="note" style="margin-top:10px;"><b>What to take from this:</b></p>
+      ${lessons.map((l) => `<p class="note">• ${l}</p>`).join("")}
+      <button type="button" class="ghost" id="simAgain" style="margin-top:10px;">Run it again</button>
+    `;
+    $("simAgain").onclick = () => { $("simSummary").style.display = "none"; startSession(); };
+  }
+
+  const simStartBtn = $("simStart");
+  if (simStartBtn) simStartBtn.addEventListener("click", startSession);
+  const simEndBtn = $("simEnd");
+  if (simEndBtn) simEndBtn.addEventListener("click", endSession);
+  const simBuyBtn = $("simBuy");
+  if (simBuyBtn) simBuyBtn.addEventListener("click", simBuy);
+  const simSellBtn = $("simSell");
+  if (simSellBtn) simSellBtn.addEventListener("click", simSellAll);
+  const simChartEl = $("simChart");
+  if (simChartEl) new ResizeObserver(() => simDrawChart()).observe(simChartEl);
+
   const calcForm = $("calc");
   if (calcForm) {
     calcForm.addEventListener("input", calc);
     calcForm.addEventListener("submit", (e) => e.preventDefault());
   }
 
+  initTooltips();
   renderLine();
+  renderTickerGrid();
+  renderPatternGallery();
   calc();
   clock();
   sim();

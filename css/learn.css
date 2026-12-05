@@ -55,6 +55,7 @@
 .learn-app button{font:500 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
 .learn-app button:hover{filter:brightness(1.1)}
 .learn-app button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.learn-app button:disabled,.learn-app input:disabled{opacity:.45;cursor:not-allowed;filter:none}
 .learn-app .metro{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:26px 0 8px}
 .learn-app .metro::before{content:"";position:absolute;left:6%;right:6%;top:24px;height:6px;border-radius:3px;background:var(--blue)}
 .learn-app .st{position:relative;background:none;color:var(--ink);padding:0 4px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:auto}
@@ -93,3 +94,54 @@
   .learn-app .st span{display:flex;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.learn-app .bar div{transition:none}}
+
+/* ---------- Tooltips ("?" buttons, everywhere) ---------- */
+.learn-app .info-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font-size:11px;font-weight:800;cursor:pointer;vertical-align:middle;margin-left:5px;line-height:1;padding:0;flex:none}
+.learn-app .info-btn:hover,.learn-app .info-btn[aria-expanded="true"]{border-color:var(--blue);color:var(--blue)}
+.learn-app .info-tip{position:fixed;max-width:280px;background:var(--ink);color:var(--bg);font:13px/1.5 Inter,sans-serif;font-weight:400;padding:10px 12px;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:400;display:none}
+.learn-app .info-tip.show{display:block}
+
+/* ---------- Practice simulator ---------- */
+.learn-app .ticker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:14px 0}
+.learn-app .ticker-btn{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-height:auto}
+.learn-app .ticker-btn b{font-family:var(--serif);font-size:17px}
+.learn-app .ticker-btn span{font-size:12.5px;color:var(--mute);font-weight:400;max-width:none}
+.learn-app .ticker-btn[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card))}
+.learn-app .sim-setup{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin:10px 0 16px}
+.learn-app .sim-setup label{min-width:160px}
+.learn-app .sim-live{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:10px}
+.learn-app .sim-live.running{display:block}
+.learn-app .sim-live-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.learn-app .sim-live-clock{font-family:var(--serif);font-size:20px}
+.learn-app .sim-chart{position:relative;height:200px;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:14px}
+.learn-app .sim-chart svg{position:absolute;inset:0;width:100%;height:100%}
+.learn-app .sim-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:14px}
+.learn-app .sim-stats div{background:var(--panel);border-radius:10px;padding:10px 12px}
+.learn-app .sim-stats b{display:block;font-family:var(--serif);font-size:19px;white-space:nowrap}
+.learn-app .sim-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.learn-app .sim-controls input{width:7em}
+.learn-app .sim-controls label{font-size:13px;min-width:0}
+.learn-app .sim-log{max-height:150px;overflow-y:auto;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+.learn-app .sim-log div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--mute)}
+.learn-app .sim-log div b{color:var(--ink);font-weight:600}
+.learn-app .sim-summary{background:var(--panel);border-radius:12px;padding:16px 18px;margin-top:14px}
+.learn-app .sim-summary h3{margin-bottom:10px}
+.learn-app .sim-summary .rows{margin-top:6px}
+
+/* ---------- Pattern-spotting gallery ---------- */
+.learn-app .pattern-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:16px}
+.learn-app .pattern-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.learn-app .pattern-card .fig2{height:110px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.learn-app .pattern-card .fig2 svg{width:100%;height:100%;display:block}
+.learn-app .pattern-tag{display:inline-flex;align-self:flex-start;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 9px;border-radius:999px}
+.learn-app .pattern-tag.good{background:color-mix(in srgb,var(--green) 20%,transparent);color:light-dark(#3f5d1c,#b9d98f)}
+.learn-app .pattern-tag.caution{background:color-mix(in srgb,var(--amber) 22%,transparent);color:light-dark(#7a5508,#f3cf7e)}
+.learn-app .pattern-tag.bad{background:color-mix(in srgb,var(--red) 18%,transparent);color:light-dark(#8f2f27,#f3a79e)}
+
+/* ---------- Lessons & callouts ---------- */
+.learn-app .lesson{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--card)}
+.learn-app .lesson summary{cursor:pointer;font-family:var(--serif);font-weight:600;font-size:16px}
+.learn-app .lesson p{margin-top:8px}
+.learn-app .skills-callout{background:color-mix(in srgb,var(--amber) 14%,var(--panel));border:1px solid var(--amber);border-radius:14px;padding:16px 18px;margin:16px 0}
+.learn-app .skills-callout b{display:block;margin-bottom:4px}
+@media(max-width:700px){.learn-app .pattern-grid{grid-template-columns:1fr}}

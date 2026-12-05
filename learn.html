@@ -78,17 +78,17 @@
 <div class="fig" id="chartBox"><svg id="chart" role="img" aria-label="Practice trade chart"></svg></div>
 <form class="calc" id="calc" autocomplete="off">
 <div class="grid2">
-<label for="acct">Account size ($)<input id="acct" type="number" min="0" step="100" value="5000"></label>
-<label for="maxLoss">Most you'll lose ($)<input id="maxLoss" type="number" min="1" step="5" value="50"></label>
-<label for="orHigh">Range high<small>first 15 minutes</small><input id="orHigh" type="number" step="0.01" value="362.18"></label>
-<label for="orLow">Range low<small>first 15 minutes</small><input id="orLow" type="number" step="0.01" value="354.47"></label>
-<label for="entry">Buy price<input id="entry" type="number" step="0.01" value="364.18"></label>
-<label for="stopRule">Stop-loss<select id="stopRule"><option value="mid">Middle of range</option><option value="low">Bottom of range</option><option value="pct1">1% below buy</option><option value="pct2">2% below buy</option></select></label>
-<label for="tgt">Target<select id="tgt"><option value="1">1 × risk (1R)</option><option value="1.5">1.5 × risk</option><option value="2">2 × risk (2R)</option></select></label>
-<label for="cash">Keep in cash (%)<input id="cash" type="number" min="0" max="90" step="5" value="10"></label>
+<label for="acct">Account size ($)<button type="button" class="info-btn" data-tip="The total pretend money in your trading account. Everything below is worked out as a share of this number." aria-expanded="false" aria-label="What does this mean?">?</button><input id="acct" type="number" min="0" step="100" value="5000"></label>
+<label for="maxLoss">Most you'll lose ($)<button type="button" class="info-btn" data-tip="The most you're willing to lose on THIS ONE trade if the stop-loss is hit. A common beginner rule: risk no more than 1-2% of your account per trade." aria-expanded="false" aria-label="What does this mean?">?</button><input id="maxLoss" type="number" min="1" step="5" value="50"></label>
+<label for="orHigh">Range high<button type="button" class="info-btn" data-tip="The highest price the stock reached in the first 15 minutes after the 9:30am open. Many day-trading setups watch this exact level." aria-expanded="false" aria-label="What does this mean?">?</button><small>first 15 minutes</small><input id="orHigh" type="number" step="0.01" value="362.18"></label>
+<label for="orLow">Range low<button type="button" class="info-btn" data-tip="The lowest price the stock reached in that same first 15 minutes." aria-expanded="false" aria-label="What does this mean?">?</button><small>first 15 minutes</small><input id="orLow" type="number" step="0.01" value="354.47"></label>
+<label for="entry">Buy price<button type="button" class="info-btn" data-tip="The price you'd pay per share right now. A 'breakout' buy happens above the opening range high." aria-expanded="false" aria-label="What does this mean?">?</button><input id="entry" type="number" step="0.01" value="364.18"></label>
+<label for="stopRule">Stop-loss<button type="button" class="info-btn" data-tip="Where you'd automatically sell to cap your loss if the trade goes wrong. Deciding this BEFORE you buy, and never moving it further away, is one of the single most important habits in trading." aria-expanded="false" aria-label="What does this mean?">?</button><select id="stopRule"><option value="mid">Middle of range</option><option value="low">Bottom of range</option><option value="pct1">1% below buy</option><option value="pct2">2% below buy</option></select></label>
+<label for="tgt">Target<button type="button" class="info-btn" data-tip="Where you'd sell to take profit, as a multiple of your risk. '2R' means aiming to win twice what you're risking per share." aria-expanded="false" aria-label="What does this mean?">?</button><select id="tgt"><option value="1">1 × risk (1R)</option><option value="1.5">1.5 × risk</option><option value="2">2 × risk (2R)</option></select></label>
+<label for="cash">Keep in cash (%)<button type="button" class="info-btn" data-tip="How much of your account to leave untouched as a safety buffer, instead of spending it all on one trade." aria-expanded="false" aria-label="What does this mean?">?</button><input id="cash" type="number" min="0" max="90" step="5" value="10"></label>
 </div>
 <div class="res">
-<div class="note">You would buy</div>
+<div class="note">You would buy <button type="button" class="info-btn" data-tip="This is how many WHOLE shares fit inside ALL of your safety limits at once — not just your risk limit. See 'Limit that decided it' below for which one is tightest." aria-expanded="false" aria-label="What does this mean?">?</button></div>
 <div class="big" id="shares">8 shares</div>
 <div class="rows" id="rows"></div>
 </div>
@@ -99,10 +99,48 @@
 </div>
 </header>
 
+<section class="band">
+<div class="wrap">
+<h2>Practice with fake money <button type="button" class="info-btn" data-tip="This whole simulator is make-believe: fake tickers, fake prices, fake cash. Nothing here is a real stock or a real trade — it's a safe place to feel what buying, holding and selling actually feels like, fast." aria-expanded="false" aria-label="What does this mean?">?</button></h2>
+<p>Pick a made-up stock, start with pretend cash, and watch a full trading day play out live — compressed to about 90 seconds. Buy, sell, and see your money move in real time.</p>
+
+<div class="ticker-grid" id="tickerGrid"></div>
+
+<div class="sim-setup">
+  <label for="simCash">Starting fake cash ($)<button type="button" class="info-btn" data-tip="How much pretend money you're starting the session with. You can't spend more than this." aria-expanded="false" aria-label="What does this mean?">?</button><input id="simCash" type="number" min="100" step="100" value="5000"></label>
+  <button type="button" id="simStart">Start practice day →</button>
+  <span class="note" id="simPickNote">Pick a stock above first.</span>
+</div>
+
+<div class="sim-live" id="simLive">
+  <div class="sim-live-top">
+    <div><span class="note">Trading</span> <b id="simTickerName" style="font-family:var(--serif);font-size:19px;"></b></div>
+    <div class="sim-live-clock" id="simClock">9:30</div>
+    <button type="button" class="ghost" id="simEnd">End session now</button>
+  </div>
+  <div class="sim-chart"><svg id="simChart" role="img" aria-label="Live practice price chart"></svg></div>
+  <div class="sim-stats" id="simStats"></div>
+  <div class="sim-controls">
+    <label for="simQty">Shares<input id="simQty" type="number" min="1" step="1" value="1"></label>
+    <button type="button" id="simBuy">Buy</button>
+    <button type="button" class="ghost" id="simSell">Sell all</button>
+    <span class="note" id="simMsg"></span>
+  </div>
+  <div class="sim-log" id="simLog"></div>
+</div>
+
+<div class="sim-summary" id="simSummary" style="display:none;"></div>
+</div>
+</section>
+
 <section class="band alt">
 <div class="wrap">
 <h2>The line: eight skills, one trade</h2>
 <p>Each stop on the line is a skill. Tap a stop to see what it does in plain words and what to type to Claude.</p>
+<div class="skills-callout">
+<b>This page can't run these for you.</b>
+The buttons below explain what each skill does and let you copy the command — but they don't actually scan real stocks, pull real news, or place real trades. That only happens when you type those commands into an actual Claude Code session with this skill pack installed. Everything else on this page (the calculator, the chart, the practice simulator above) is this website's own made-up practice version of the same ideas.
+</div>
 <div class="metro" id="metro"></div>
 <div class="side" id="side"></div>
 <div class="card" id="card"></div>
@@ -112,9 +150,9 @@
 <section class="band">
 <div class="wrap sim">
 <div>
-<h2>Time Machine, simplified</h2>
+<h2>Time Machine, simplified <button type="button" class="info-btn" data-tip="The real /trader-timemachine skill rebuilds the day 10,000 times using the stock's own actual recent 5-minute candles, plus every past day the same setup fired. This demo uses a simple random coin-flip walk instead, just to show the idea." aria-expanded="false" aria-label="What does this mean?">?</button></h2>
 <p>Before you buy, replay the rest of the day many times with random price moves and count how often you'd hit the target or the stop first. The real skill uses the stock's own recent 5-minute candles. This one uses a coin-flip walk, just to show the idea.</p>
-<label for="vol">How jumpy the stock is<small>average move per 5 minutes, %</small><input id="vol" type="number" min="0.05" max="2" step="0.05" value="0.35"></label>
+<label for="vol">How jumpy the stock is <button type="button" class="info-btn" data-tip="Real stocks each have their own actual volatility, which the real skill measures from recent candles. Here you're just guessing a number — try a few values and see how much the odds shift." aria-expanded="false" aria-label="What does this mean?">?</button><small>average move per 5 minutes, %</small><input id="vol" type="number" min="0.05" max="2" step="0.05" value="0.35"></label>
 <p style="margin-top:12px"><button type="button" id="runSim">Replay 5,000 days</button></p>
 </div>
 <div>
@@ -126,9 +164,17 @@
 </div>
 </section>
 
+<section class="band">
+<div class="wrap">
+<h2>Learning to spot a promising setup <button type="button" class="info-btn" data-tip="These six charts are hand-drawn to show textbook shapes clearly — they are NOT real stocks or real price history. The real /trader-scanner skill looks for shapes like these across thousands of actual stocks every morning." aria-expanded="false" aria-label="What does this mean?">?</button></h2>
+<p>This is what the Scanner skill is actually looking for when it says a stock is "interesting" — and just as importantly, what it's trying to avoid. Illustrative shapes only, not real stocks.</p>
+<div class="pattern-grid" id="patternGrid"></div>
+</div>
+</section>
+
 <section class="band alt">
 <div class="wrap">
-<h2>When the US market is open, in your time</h2>
+<h2>When the US market is open, in your time <button type="button" class="info-btn" data-tip="Outside these hours, the real exchange simply won't let you buy or sell this stock at all (ignoring riskier, thinner after-hours trading)." aria-expanded="false" aria-label="What does this mean?">?</button></h2>
 <p>These skills trade US stocks, which open at 9:30 am and close at 4:00 pm New York time. Here's today in your local time, daylight saving included.</p>
 <div class="clock" id="clock"></div>
 </div>
@@ -142,6 +188,37 @@
 </section>
 
 <section class="band alt">
+<div class="wrap">
+<h2>Lessons to learn</h2>
+<p>Tap any lesson to open it. These tie together everything above.</p>
+<details class="lesson">
+<summary>1. Decide your stop before you buy, not after</summary>
+<p>In the moment, a losing trade always feels like it's "about to turn around." That's exactly why the stop-loss gets set <em>before</em> you buy, using the calculator above — a decision your calm, planning self makes for your stressed, in-the-moment self. Moving a stop further away mid-trade because "it'll probably come back" is one of the most common ways beginners turn a small loss into a big one.</p>
+</details>
+<details class="lesson">
+<summary>2. Position size is about your account, not the stock</summary>
+<p>"How many shares should I buy?" is the wrong first question. The right one is "how much am I willing to lose if I'm wrong?" — then shares follow from that. That's why the calculator asks for your account size and max loss first, and only tells you the share count last.</p>
+</details>
+<details class="lesson">
+<summary>3. The odds are closer to a coin flip than it feels</summary>
+<p>A chart that "looks" like a clean breakout can still fail roughly half the time — the Time Machine demo above makes that visible instead of letting hindsight and confidence fool you. A strategy only has an edge if it wins enough, and by enough margin, to cover rule 5 below.</p>
+</details>
+<details class="lesson">
+<summary>4. Not every chart shape is worth trading</summary>
+<p>The pattern gallery above exists because beginners often treat "the price is moving" as the same thing as "this is a good trade." A clean breakout and a chaotic, choppy mess can look similarly exciting in the moment — learning to tell them apart, calmly, before you're in the trade, is most of the skill.</p>
+</details>
+<details class="lesson">
+<summary>5. Costs quietly eat small accounts</summary>
+<p>The spread (the small gap between the buy and sell price) and any trading fees apply on every single trade, win or lose. On a small account making many trades, that drag adds up fast — it's a big part of why most beginner day traders lose money even when their trade "ideas" aren't bad.</p>
+</details>
+<details class="lesson">
+<summary>6. Paper trade for real before real money</summary>
+<p>The practice simulator above compresses a day into 90 seconds, which is great for learning fast but means it can't teach you patience, boredom, or the particular stress of watching real money move in real time. Before any real money, spend real weeks on a real paper-trading account — the broker skill defaults to this for exactly that reason.</p>
+</details>
+</div>
+</section>
+
+<section class="band">
 <div class="wrap">
 <h2>Ground rules before real money</h2>
 <ul class="rules">
