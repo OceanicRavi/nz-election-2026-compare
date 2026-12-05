@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Day Trade Trainer — Learn to Day Trade (Practice Only)</title>
-<meta name="description" content="A free, client-side practice tool for total beginners: a position-size calculator, an illustrative trade chart, the 8-step skill line, a simplified odds demo, US market hours in your local time, and a glossary. Practice only — not financial advice.">
+<meta name="description" content="A free practice tool for total beginners: trade real stocks with fake money and see real news that might explain the moves, plus a position-size calculator, a pattern-spotting gallery, the 8-step skill line, and a glossary. Practice only — not financial advice.">
 <link rel="canonical" href="https://easyexplain.org/learn">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#262624">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NZ Compare 2026">
 <meta property="og:title" content="Day Trade Trainer — Learn to Day Trade (Practice Only)">
-<meta property="og:description" content="Practise one complete day trade from start to finish with pretend money. A position-size calculator, trade chart, 8-step skill line, odds demo, market hours and glossary — client-side only, no real money.">
+<meta property="og:description" content="Trade real stocks with fake money, see real news that might explain the moves, and learn to spot a promising setup — plus a position-size calculator, odds demo and glossary. No real money, ever.">
 <meta property="og:url" content="https://easyexplain.org/learn">
 <meta property="og:image" content="https://easyexplain.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,24 +101,31 @@
 
 <section class="band">
 <div class="wrap">
-<h2>Practice with fake money <button type="button" class="info-btn" data-tip="This whole simulator is make-believe: fake tickers, fake prices, fake cash. Nothing here is a real stock or a real trade — it's a safe place to feel what buying, holding and selling actually feels like, fast." aria-expanded="false" aria-label="What does this mean?">?</button></h2>
-<p>Pick a made-up stock, start with pretend cash, and watch a full trading day play out live — compressed to about 90 seconds. Buy, sell, and see your money move in real time.</p>
+<h2>Practice with fake money, real prices <button type="button" class="info-btn" data-tip="The tickers, prices and news here are REAL (pulled from Yahoo Finance and Google News, a little delayed) — but the cash and the trading are still completely fake. No real order is ever placed." aria-expanded="false" aria-label="What does this mean?">?</button></h2>
+<p>Pick a real, well-known stock, start with pretend cash, and watch its actual price (and real news that might explain its moves) update live. Because the price is real, time moves at real speed — you're watching whatever's actually happening right now, not a sped-up demo.</p>
 
 <div class="ticker-grid" id="tickerGrid"></div>
 
 <div class="sim-setup">
   <label for="simCash">Starting fake cash ($)<button type="button" class="info-btn" data-tip="How much pretend money you're starting the session with. You can't spend more than this." aria-expanded="false" aria-label="What does this mean?">?</button><input id="simCash" type="number" min="100" step="100" value="5000"></label>
-  <button type="button" id="simStart">Start practice day →</button>
+  <button type="button" id="simStart">Start watching →</button>
   <span class="note" id="simPickNote">Pick a stock above first.</span>
 </div>
 
 <div class="sim-live" id="simLive">
+  <div class="market-banner" id="marketBanner"></div>
   <div class="sim-live-top">
     <div><span class="note">Trading</span> <b id="simTickerName" style="font-family:var(--serif);font-size:19px;"></b></div>
-    <div class="sim-live-clock" id="simClock">9:30</div>
+    <div class="sim-live-clock" id="simClock">—</div>
     <button type="button" class="ghost" id="simEnd">End session now</button>
   </div>
-  <div class="sim-chart"><svg id="simChart" role="img" aria-label="Live practice price chart"></svg></div>
+  <div class="sim-grid">
+    <div class="sim-chart"><svg id="simChart" role="img" aria-label="Live stock price chart"></svg></div>
+    <div class="news-panel">
+      <h4>Real news on this stock <button type="button" class="info-btn" data-tip="Real, current headlines for this exact stock, pulled from Google News. This is what the trader-news skill does for real — reads these so you don't have to go hunting." aria-expanded="false" aria-label="What does this mean?">?</button></h4>
+      <div id="newsPanel"><p class="note">Loading news…</p></div>
+    </div>
+  </div>
   <div class="sim-stats" id="simStats"></div>
   <div class="sim-controls">
     <label for="simQty">Shares<input id="simQty" type="number" min="1" step="1" value="1"></label>
@@ -130,6 +137,7 @@
 </div>
 
 <div class="sim-summary" id="simSummary" style="display:none;"></div>
+<p class="note" style="margin-top:10px;">Market data: Yahoo Finance (delayed, not an official real-time feed). News: Google News. Both are third-party sources provided as-is — always check a real broker or exchange before acting on anything shown here.</p>
 </div>
 </section>
 
@@ -236,7 +244,7 @@ The buttons below explain what each skill does and let you copy the command — 
 
 <footer>
   <div class="wrap">
-    <p class="footer-disclaimer">This page is an independent, educational practice tool — not financial advice, not a recommendation to trade, and not affiliated with any broker or exchange. Everything here is illustrative and client-side; no real money, live quotes, or data leaves your browser.</p>
+    <p class="footer-disclaimer">This page is an independent, educational practice tool — not financial advice, not a recommendation to trade, and not affiliated with any broker, exchange, Yahoo Finance, or Google News. The practice simulator's stock prices and news headlines are real, pulled live from third-party sources and may be delayed or occasionally wrong — the calculator's chart, the Time Machine odds demo, and the pattern gallery remain fully illustrative, client-side examples. No real money is ever involved anywhere on this page, and no real order is ever placed.</p>
     <p><a href="/">← Back to NZ Compare 2026</a></p>
   </div>
 </footer>

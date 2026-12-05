@@ -1,8 +1,16 @@
-/* Day Trade Trainer (/learn) — client-side only, no data fetching.
-   Position-size calculator, illustrative trade chart, 8-step skill
-   line, a simplified Monte Carlo "Time Machine" demo, NYSE hours in
-   the viewer's local time, and a glossary. Ported from the standalone
-   "Day Trade Trainer.html" page into this project's /learn route. */
+/* Day Trade Trainer (/learn). Position-size calculator, illustrative
+   trade chart, 8-step skill line, a simplified Monte Carlo "Time
+   Machine" demo, NYSE hours in the viewer's local time, a glossary,
+   and a practice simulator. Ported from the standalone "Day Trade
+   Trainer.html" page into this project's /learn route.
+
+   The simulator fetches REAL (lightly delayed) prices and news via
+   this project's own /api/stock-quote and /api/stock-news proxies —
+   the only data fetching on this page. The calculator's illustrative
+   chart and the Time Machine odds demo stay fully synthetic/client-
+   side, as originally built, and are labelled as such. Trading is
+   always fake money against the real price; no real order is ever
+   placed. */
 
 (function () {
   "use strict";
@@ -318,64 +326,85 @@
       .join("");
   }
 
-  /* ---------- Practice simulator: fake stock, fake cash, live ticks.
-     Pure client-side random walk — no real tickers, no real data. ---------- */
+  /* ---------- Practice simulator: real prices + news, fake cash.
+     The only fetching on this page — everything else stays synthetic. ---------- */
   const tickers = [
-    { id: "zoop", name: "ZOOP", base: 48.2, vol: 0.55, desc: "Fast mover — big swings, higher risk" },
-    { id: "gran", name: "GRAN", base: 132.1, vol: 0.15, desc: "Steady climber — small, fairly reliable moves" },
-    { id: "wave", name: "WAVE", base: 21.75, vol: 0.3, desc: "Choppy — hard to read, moves sideways" },
-    { id: "glow", name: "GLOW", base: 9.4, vol: 0.9, desc: "Meme-style spikes — can jump suddenly either way" },
-    { id: "grit", name: "GRIT", base: 64.0, vol: 0.08, desc: "Slow and boring — barely moves" },
+    { id: "TSLA", desc: "Tesla — electric vehicles & energy" },
+    { id: "AAPL", desc: "Apple — consumer electronics" },
+    { id: "NVDA", desc: "Nvidia — AI chips & GPUs" },
+    { id: "MSFT", desc: "Microsoft — software & cloud" },
+    { id: "AMZN", desc: "Amazon — e-commerce & cloud" },
+    { id: "GOOGL", desc: "Alphabet (Google) — search & ads" },
+    { id: "META", desc: "Meta — social media & ads" },
+    { id: "AMD", desc: "Advanced Micro Devices — chips" },
   ];
   let simTickerId = null;
   let simState = null;
-  let simTimerId = null;
-
-  function tickTime(i) {
-    const mins = 9 * 60 + 30 + i * 5;
-    const h = Math.floor(mins / 60), m = mins % 60;
-    const h12 = h > 12 ? h - 12 : h;
-    return `${h12}:${String(m).padStart(2, "0")} ${h >= 12 ? "pm" : "am"}`;
-  }
+  let simPollId = null;
 
   function renderTickerGrid() {
     const el = $("tickerGrid");
     if (!el) return;
     el.innerHTML = tickers
-      .map((t) => `<button type="button" class="ticker-btn" data-tk="${t.id}" aria-pressed="${t.id === simTickerId}"><b>${t.name}</b><span>${t.desc}</span></button>`)
+      .map((t) => `<button type="button" class="ticker-btn" data-tk="${t.id}" aria-pressed="${t.id === simTickerId}"><b>${t.id}</b><span>${t.desc}</span></button>`)
       .join("");
     el.querySelectorAll("[data-tk]").forEach((btn) => {
       btn.addEventListener("click", () => {
         simTickerId = btn.dataset.tk;
         el.querySelectorAll("[data-tk]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tk === simTickerId)));
-        const t = tickers.find((x) => x.id === simTickerId);
-        $("simPickNote").textContent = `${t.name} picked — $${t.base.toFixed(2)} to start. Set your cash and go.`;
+        $("simPickNote").textContent = `${simTickerId} picked. Set your cash and go.`;
       });
     });
   }
 
+  async function fetchQuote(symbol) {
+    const res = await fetch(`/api/stock-quote?symbol=${encodeURIComponent(symbol)}`, { cache: "no-store" });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Couldn't load that stock's price.");
+    return data;
+  }
+
+  async function fetchNews(symbol) {
+    const el = $("newsPanel");
+    try {
+      const res = await fetch(`/api/stock-news?symbol=${encodeURIComponent(symbol)}`, { cache: "no-store" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Couldn't load news.");
+      if (!data.items.length) { el.innerHTML = `<p class="note">No recent headlines turned up for ${symbol}.</p>`; return; }
+      el.innerHTML = data.items
+        .map((n) => {
+          const when = n.date ? new Date(n.date).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+          return `<div class="news-item"><a href="${n.link}" target="_blank" rel="noopener">${n.title}</a><span class="src">${n.source}${when ? " · " + when : ""}</span></div>`;
+        })
+        .join("");
+    } catch (err) {
+      el.innerHTML = `<p class="note">Couldn't load news right now (${err.message}).</p>`;
+    }
+  }
+
   function simDrawChart() {
     const svg = $("simChart");
-    if (!svg || !simState) return;
-    const W = svg.clientWidth || 600, H = svg.clientHeight || 200;
+    if (!svg || !simState || !simState.history.length) return;
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 220;
     if (!W || !H) return;
-    const hist = simState.history;
-    const lo = Math.min(...hist) * 0.98, hi = Math.max(...hist) * 1.02;
+    const prices = simState.history.map((p) => p.c);
+    const lo = Math.min(...prices) * 0.998, hi = Math.max(...prices) * 1.002;
     const pad = { l: 10, r: 10, t: 14, b: 14 };
-    const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / Math.max(1, 77);
+    const n = Math.max(1, simState.history.length - 1);
+    const X = (i) => pad.l + (i * (W - pad.l - pad.r)) / n;
     const Y = (v) => pad.t + ((hi - v) / (hi - lo || 1)) * (H - pad.t - pad.b);
-    const d = hist.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    const d = simState.history.map((p, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(p.c).toFixed(1)).join(" ");
     const avgLine = simState.shares > 0
       ? `<line x1="${pad.l}" x2="${W - pad.r}" y1="${Y(simState.avgCost)}" y2="${Y(simState.avgCost)}" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${pad.l + 4}" y="${Y(simState.avgCost) - 5}" style="fill:var(--blue);font-weight:600;font-size:12px">your avg cost ${simState.avgCost.toFixed(2)}</text>`
       : "";
     svg.innerHTML = `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
-      <circle cx="${X(hist.length - 1)}" cy="${Y(hist[hist.length - 1])}" r="4.5" fill="var(--blue)"/>
+      <circle cx="${X(simState.history.length - 1)}" cy="${Y(prices[prices.length - 1])}" r="4.5" fill="var(--blue)"/>
       ${avgLine}`;
   }
 
   function simUpdateStats() {
     if (!simState) return;
-    const price = simState.history[simState.history.length - 1];
+    const price = simState.livePrice;
     const equity = simState.cash + simState.shares * price;
     const unreal = simState.shares * (price - simState.avgCost);
     const ret = ((equity - simState.startCash) / simState.startCash) * 100;
@@ -388,53 +417,85 @@
       ["Return so far", (ret >= 0 ? "+" : "") + ret.toFixed(1) + "%"],
     ];
     $("simStats").innerHTML = stats.map((s) => `<div><span class="note">${s[0]}</span><b>${s[1]}</b></div>`).join("");
-    $("simClock").textContent = tickTime(simState.tick);
+    $("simClock").textContent = new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
   }
 
   function simLog(text) {
     const el = $("simLog");
     const row = document.createElement("div");
-    row.innerHTML = `<span>${tickTime(simState.tick)}</span><b>${text}</b>`;
+    row.innerHTML = `<span>${new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</span><b>${text}</b>`;
     el.prepend(row);
   }
 
-  function startSession() {
-    if (!simTickerId) { $("simPickNote").textContent = "Pick a stock above first."; return; }
-    const ticker = tickers.find((t) => t.id === simTickerId);
-    const startCash = Math.max(100, +$("simCash").value || 5000);
-    simState = { ticker, startCash, cash: startCash, shares: 0, avgCost: 0, realized: 0, tick: 0, history: [ticker.base], tradeCount: 0, wins: 0, losses: 0 };
-    $("simTickerName").textContent = `${ticker.name} — ${ticker.desc}`;
-    $("simLive").classList.add("running");
-    $("simSummary").style.display = "none";
-    $("simLog").innerHTML = "";
-    $("simMsg").textContent = "";
-    $("simQty").value = 1;
-    $("simBuy").disabled = false;
-    $("simSell").disabled = false;
-    $("simQty").disabled = false;
-    simUpdateStats();
-    simDrawChart();
-    if (simTimerId) clearInterval(simTimerId);
-    simTimerId = setInterval(simTick, 1100);
+  function renderMarketBanner() {
+    const el = $("marketBanner");
+    if (!el || !simState) return;
+    if (simState.isOpen) {
+      el.className = "market-banner open";
+      el.textContent = "Market is open right now — this price is live (and lightly delayed).";
+    } else {
+      el.className = "market-banner closed";
+      el.textContent = "Market is closed right now — showing the most recent price and today's session. It won't move again until the next US market open (9:30am–4:00pm ET, weekdays).";
+    }
   }
 
-  function simTick() {
+  async function startSession() {
+    if (!simTickerId) { $("simPickNote").textContent = "Pick a stock above first."; return; }
+    const startCash = Math.max(100, +$("simCash").value || 5000);
+    $("simPickNote").textContent = "";
+    $("simStart").disabled = true;
+    $("simStart").textContent = "Loading real price…";
+    try {
+      const quote = await fetchQuote(simTickerId);
+      simState = {
+        symbol: simTickerId, startCash, cash: startCash, shares: 0, avgCost: 0, realized: 0,
+        tradeCount: 0, wins: 0, losses: 0,
+        history: quote.candles, livePrice: quote.price, isOpen: quote.isOpen,
+      };
+      $("simTickerName").textContent = `${quote.symbol} — ${quote.name}`;
+      $("simLive").classList.add("running");
+      $("simSummary").style.display = "none";
+      $("simLog").innerHTML = "";
+      $("simMsg").textContent = "";
+      $("simQty").value = 1;
+      $("simBuy").disabled = false;
+      $("simSell").disabled = false;
+      $("simQty").disabled = false;
+      renderMarketBanner();
+      simUpdateStats();
+      simDrawChart();
+      fetchNews(simTickerId);
+      if (simPollId) clearInterval(simPollId);
+      simPollId = setInterval(simPoll, 20000);
+    } catch (err) {
+      $("simPickNote").textContent = `Couldn't start: ${err.message}`;
+    } finally {
+      $("simStart").disabled = false;
+      $("simStart").textContent = "Start watching →";
+    }
+  }
+
+  async function simPoll() {
     if (!simState) return;
-    simState.tick++;
-    if (simState.tick > 77) { endSession(); return; }
-    const price = simState.history[simState.history.length - 1];
-    const vol = simState.ticker.vol;
-    const z = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
-    const next = Math.max(0.5, price * (1 + z * (vol / 100)));
-    simState.history.push(next);
-    simUpdateStats();
-    simDrawChart();
+    try {
+      const quote = await fetchQuote(simState.symbol);
+      simState.livePrice = quote.price;
+      simState.isOpen = quote.isOpen;
+      const lastKnown = simState.history[simState.history.length - 1];
+      const freshCandles = quote.candles.filter((c) => !lastKnown || c.t > lastKnown.t);
+      if (freshCandles.length) simState.history.push(...freshCandles);
+      renderMarketBanner();
+      simUpdateStats();
+      simDrawChart();
+    } catch {
+      /* a single missed poll isn't worth interrupting the session for */
+    }
   }
 
   function simBuy() {
     if (!simState) return;
     const qty = Math.max(1, Math.floor(+$("simQty").value || 1));
-    const price = simState.history[simState.history.length - 1];
+    const price = simState.livePrice;
     const cost = qty * price;
     if (cost > simState.cash) { $("simMsg").textContent = `Not enough cash — that would cost ${money(cost)}.`; return; }
     simState.avgCost = (simState.avgCost * simState.shares + price * qty) / (simState.shares + qty);
@@ -449,7 +510,7 @@
 
   function simSellAll() {
     if (!simState || simState.shares <= 0) { $("simMsg").textContent = "You don't hold any shares to sell."; return; }
-    const price = simState.history[simState.history.length - 1];
+    const price = simState.livePrice;
     const proceeds = simState.shares * price;
     const gain = simState.shares * (price - simState.avgCost);
     if (gain >= 0) simState.wins++; else simState.losses++;
@@ -465,22 +526,21 @@
 
   function endSession() {
     if (!simState) return;
-    if (simTimerId) { clearInterval(simTimerId); simTimerId = null; }
+    if (simPollId) { clearInterval(simPollId); simPollId = null; }
     if (simState.shares > 0) {
-      simLog(`Auto-sold at close (3:55pm rule)`);
+      simLog(`Sold to end the session`);
       simSellAll();
     }
     $("simBuy").disabled = true;
     $("simSell").disabled = true;
     $("simQty").disabled = true;
-    const price = simState.history[simState.history.length - 1];
     const equity = simState.cash;
     const retDollar = equity - simState.startCash;
     const retPct = (retDollar / simState.startCash) * 100;
     const lessons = [];
     if (simState.tradeCount === 0) lessons.push("You watched without trading at all — that's a perfectly good first practice run. Not trading is itself a valid decision.");
     if (simState.tradeCount > 0 && retPct < 0) lessons.push("You finished down this round — that happens, including on setups that looked fine going in. This is exactly why position sizing (the calculator above) matters more than any single trade's outcome.");
-    if (simState.tradeCount > 0 && retPct >= 0) lessons.push("A winning pretend day is a nice feeling, but one lucky run proves very little. Compare this to the odds you saw in the Time Machine demo — a strategy needs an edge over many trades, not one good result.");
+    if (simState.tradeCount > 0 && retPct >= 0) lessons.push("A winning pretend session is a nice feeling, but one lucky run on one real stock proves very little. Compare this to the odds you saw in the Time Machine demo — a strategy needs an edge over many trades, not one good result.");
     if (simState.tradeCount >= 4) lessons.push("You traded quite a few times in one short session — in real trading, each trade usually carries a real cost (the spread), which eats into results exactly like rule 5 in the lessons below.");
     $("simSummary").style.display = "block";
     $("simSummary").innerHTML = `
