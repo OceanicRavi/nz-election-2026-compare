@@ -37,33 +37,38 @@
   ],
   "coalition": {
     "status": "unresolved",
-    "statusLabel": "Talks ongoing — no agreement signed yet",
-    "asOf": "2026-11-29",
-    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. TOP leader Qiulae Wong is negotiating from a short list of non-negotiable 'bottom lines' and has not ruled out forcing a second election if no deal is reached.",
+    "statusLabel": "Talks stalled — recounts pending, no deal expected before Christmas",
+    "asOf": "2026-12-05",
+    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. Progress has been slow: Luxon and TOP leader Qiulae Wong met once, on 29 November, and hadn't met in person again as of early December; there have been no talks at all yet between NZ First and TOP. National has sought judicial recounts in Wairarapa and Hamilton East — the two seats it lost to Labour on wafer-thin specials margins — which would let the coalition govern without TOP if either flips back, though National itself calls that unlikely. The Spinoff reported on 4 December that no deal looks likely before Christmas, and a poll found nearly half the country would rather have a second election than sit out the stalemate.",
     "mvp": {
       "partyId": "top",
       "personName": "Qiulae Wong",
       "title": "TOP leader — the kingmaker",
-      "note": "Her 7 seats are the only mathematical path to a majority for either side, and every report on the talks frames them around her bottom lines rather than either major party's platform."
+      "note": "Her 7 seats are the only mathematical path to a majority for either side, and every report on the talks frames them around her bottom lines rather than either major party's platform. She has since added a genuine commitment to Te Tiriti o Waitangi as a 'foundational' condition on top of her original list."
     },
     "conflicts": [
       { "title": "The Paris Agreement", "description": "One of TOP's non-negotiable 'bottom lines' is reaffirming the Paris Agreement — directly at odds with ACT, which wants New Zealand to exit Paris or gut its emissions targets." },
       { "title": "Winston Peters as Foreign Minister", "description": "Wong has explicitly ruled out TOP joining any government where NZ First's Winston Peters holds the Foreign Affairs portfolio — a role he's widely expected to seek again." },
       { "title": "Full coalition vs. confidence-and-supply", "description": "Wong is keeping open a confidence-and-supply-only arrangement — Luxon stays PM, TOP stays outside Cabinet and isn't bound to back every bill — rather than joining a full coalition with portfolios." },
       { "title": "The Finance portfolio", "description": "ACT's David Seymour wants Finance; Luxon has publicly said it will go to a National MP instead." },
-      { "title": "TOP's other bottom lines", "description": "A lobbying register, a $30,000 cap on political donations, phasing out bottom trawling, and a binding 10-year cross-party health plan — all listed by Wong as non-negotiable conditions for her support." }
+      { "title": "TOP's other bottom lines", "description": "A lobbying register, a $30,000 cap on political donations, phasing out bottom trawling, a binding 10-year cross-party health plan, and restoring 2020-level pay equity settings (narrowed by the current coalition government in 2025) — all listed by Wong as non-negotiable conditions for her support." },
+      { "title": "Te Tiriti commitment and the Treaty Principles Bill", "description": "Wong has named a genuine commitment to Te Tiriti o Waitangi as a foundational, non-negotiable condition for TOP's support, and wants any revived version of ACT's Treaty Principles Bill (defeated at its second reading in 2025) opposed — a direct tension with ACT's long-running push on the issue." }
     ],
     "portfolios": [
       { "portfolio": "Finance", "status": "Contested", "note": "ACT's David Seymour wants it; National says it'll stay with a National MP." },
       { "portfolio": "Foreign Affairs", "status": "Contested", "note": "NZ First's Winston Peters is the presumed pick, but TOP's Wong has vetoed him in this specific role as a condition of her support." },
-      { "portfolio": "Deputy PM / other senior roles", "status": "Unconfirmed", "note": "No portfolio allocations have been confirmed publicly for ACT, NZ First or TOP — all remain under negotiation." }
+      { "portfolio": "Deputy PM / other senior roles", "status": "Unconfirmed", "note": "No portfolio allocations have been confirmed publicly for ACT, NZ First or TOP. Leader-to-leader contact has been sparse since the 29 November Luxon-Wong meeting — all remain under negotiation." }
     ],
     "timeline": [
       { "date": "2026-11-07", "text": "Election day." },
       { "date": "2026-11-27", "text": "Official final results declared — the coalition's election-night 67 seats fell to 65, one short of a majority." },
       { "date": "2026-11-27", "text": "TOP meets with National first; Wong asks all other parties to make their coalition demands public." },
       { "date": "2026-11-28", "text": "Luxon says talks will be \"challenging\" and will take \"as long as it takes.\"" },
-      { "date": "2026-11-29", "text": "Wong declines to rule out forcing a second election if no agreement can be reached." }
+      { "date": "2026-11-29", "text": "Wong declines to rule out forcing a second election if no agreement can be reached." },
+      { "date": "2026-11-29", "text": "Luxon and Wong hold their first in-person meeting; Wong calls it a constructive start." },
+      { "date": "2026-12-01", "text": "NZ First's Winston Peters meets ACT's David Seymour." },
+      { "date": "2026-12-02", "text": "Peters meets Luxon. Luxon then goes quiet for several days; sources describe talks as 'lethargic'. No meeting has yet taken place between NZ First and TOP." },
+      { "date": "2026-12-04", "text": "National formally seeks judicial recounts in Wairarapa and Hamilton East, delaying the return of the electoral writ; National says flipping either seat back is unlikely but would remove its need for TOP's support. The Spinoff reports no deal looks likely before Christmas, and a new poll finds nearly half the country would prefer a second election to the stalemate." }
     ],
     "sources": [
       { "label": "RNZ — final results, coalition loses majority", "url": "https://www.rnz.co.nz/news/politics_election-2026/2820329/election-2026-final-results-coalition-loses-majority-another-election-possible" },
@@ -71,7 +76,10 @@
       { "label": "NZ Herald — Wong won't budge on bottom lines", "url": "https://www.nzherald.co.nz/nz/politics/election-2026-qiulae-wong-says-opportunity-party-will-not-budge-on-coalition-bottom-lines/T3ARHJD3XFGNZN5CY66RCCA7EA/" },
       { "label": "RNZ — what to expect from coalition talks", "url": "https://www.rnz.co.nz/news/politics_election-2026/2844966/national-needs-nz-first-act-and-opportunity-to-govern-here-s-what-to-expect-from-coalition-talks" },
       { "label": "1News — what to expect from National's coalition talks", "url": "https://www.1news.co.nz/2026/11/28/what-can-we-expect-from-nationals-coalition-talks/" },
-      { "label": "elections.nz — 2026 official results", "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results" }
+      { "label": "elections.nz — 2026 official results", "url": "https://elections.nz/media-and-news/2026/2026-general-election-official-results" },
+      { "label": "The Spinoff — how are coalition talks going? (4 Dec)", "url": "https://thespinoff.co.nz/politics/04-12-2026/it-doesnt-sound-like-coalition-talks-are-going-super-well-meanwhile-nearly-half-the-country-wants-an-election-do-over" },
+      { "label": "Stuff — 'lethargic' coalition talks, Luxon 'gone to ground'", "url": "https://www.stuff.co.nz/politics/361067050/sources-luxon-gone-ground-little-progress-made-lethargic-coalition-talks" },
+      { "label": "ODT — Opportunity's dig at National's availability", "url": "https://www.odt.co.nz/news/national/ready-to-meet-all-week-opportunity-takes-dig-at-nationals-availability-for-talks-gstd7bmf" }
     ]
   }
 }
