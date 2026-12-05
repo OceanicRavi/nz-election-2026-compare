@@ -1,0 +1,95 @@
+/* ============================================
+   Day Trade Trainer (/learn) — scoped under .learn-app so its own
+   design language (ivory/charcoal, Source Serif 4, light-dark())
+   never leaks into or collides with the main site's styles.css.
+   Ported from the standalone "Day Trade Trainer.html" page.
+   ============================================ */
+
+.learn-app{
+  color-scheme:light dark;
+  --bg:light-dark(#faf9f5,#262624);
+  --ink:light-dark(#141413,#f5f4ee);
+  --mute:light-dark(#6b6a63,#a6a49b);
+  --line:light-dark(#e6e3d8,#3d3c38);
+  --panel:light-dark(#f2f0e8,#30302e);
+  --card:light-dark(#ffffff,#1f1e1d);
+  --blue:light-dark(#c6613f,#d97757);
+  --red:light-dark(#b8453b,#e07b6f);
+  --green:light-dark(#5b7f2e,#9cbf6a);
+  --amber:#e3a83d;
+  --serif:'Source Serif 4',Georgia,serif;
+  background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;
+}
+.learn-app[data-theme=light]{color-scheme:light}
+.learn-app[data-theme=dark]{color-scheme:dark}
+.learn-app *{box-sizing:border-box;min-width:0}
+.learn-app .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.learn-app .wrap{max-width:1240px;margin:0 auto}
+.learn-app h1,.learn-app h2,.learn-app h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.learn-app h1{font-size:clamp(32px,4.6vw,50px)}
+.learn-app h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px}
+.learn-app h3{font-size:19px;margin-bottom:6px}
+.learn-app p{margin:0 0 10px;max-width:68ch}
+.learn-app .lede{color:var(--mute);font-size:17px;margin-top:10px}
+.learn-app .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:end;margin-bottom:22px}
+.learn-app .pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:14px}
+.learn-app .dot{width:10px;height:10px;border-radius:50%;background:var(--amber);flex:none}
+.learn-app .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.learn-app .fig{position:relative;min-height:420px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.learn-app .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.learn-app svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.learn-app .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.learn-app .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+.learn-app label{display:block;font-size:14px;font-weight:600}
+.learn-app label small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.learn-app input,.learn-app select{width:100%;font:16px Inter,sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px;min-height:44px}
+.learn-app input:focus,.learn-app select:focus,.learn-app button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.learn-app .big{font-family:var(--serif);font-size:clamp(44px,6vw,64px);font-weight:500;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.learn-app .res{border-top:1px solid var(--line);padding-top:14px}
+.learn-app .rows{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:15px;margin-top:10px}
+.learn-app .rows span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.learn-app .verdict{border-radius:10px;padding:10px 12px;font-weight:600;font-size:15px}
+.learn-app .pass{background:color-mix(in srgb,var(--green) 16%,transparent);color:light-dark(#3f5d1c,#b9d98f)}
+.learn-app .block{background:color-mix(in srgb,var(--red) 16%,transparent);color:light-dark(#8f2f27,#f3a79e)}
+.learn-app .note{font-size:13px;color:var(--mute)}
+.learn-app button{font:500 15px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.learn-app button:hover{filter:brightness(1.1)}
+.learn-app button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.learn-app .metro{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:26px 0 8px}
+.learn-app .metro::before{content:"";position:absolute;left:6%;right:6%;top:24px;height:6px;border-radius:3px;background:var(--blue)}
+.learn-app .st{position:relative;background:none;color:var(--ink);padding:0 4px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;min-height:auto}
+.learn-app .st:hover{filter:none}
+.learn-app .st i{width:26px;height:26px;margin-top:14px;border-radius:50%;background:var(--bg);border:5px solid var(--blue);display:block}
+.learn-app .st b{font-family:var(--serif);font-weight:600;font-size:15px;line-height:1.2}
+.learn-app .st small{font-size:13px;color:var(--mute)}
+.learn-app .st[aria-pressed=true] i{background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 25%,transparent)}
+.learn-app .side{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
+.learn-app .side button{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.learn-app .side button[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--panel))}
+.learn-app .card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.learn-app .say{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.learn-app .say code{font:15px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.learn-app .say button{min-height:36px;padding:6px 12px;font-size:14px}
+.learn-app .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.learn-app .bar{display:flex;height:56px;border-radius:10px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
+.learn-app .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;transition:width .5s}
+.learn-app .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.learn-app .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.learn-app .clock{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:14px}
+.learn-app .clock div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.learn-app .clock b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;white-space:nowrap}
+.learn-app .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px 28px;margin-top:16px}
+.learn-app .gloss dt{font-family:var(--serif);font-weight:600;font-size:18px}
+.learn-app .gloss dd{margin:2px 0 0;color:var(--mute)}
+.learn-app .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:14px;padding:0;list-style:none}
+.learn-app .rules li{border-left:4px solid var(--blue);padding:6px 12px;background:var(--panel);border-radius:0 10px 10px 0}
+.learn-app .alt{background:var(--panel)}
+@media(max-width:860px){.learn-app .hero,.learn-app .sim,.learn-app .card{grid-template-columns:minmax(0,1fr)}.learn-app .fig{min-height:340px}}
+@media(max-width:700px){
+  .learn-app .metro{grid-template-columns:minmax(0,1fr);gap:6px;margin-left:4px}
+  .learn-app .metro::before{left:17px;right:auto;top:10px;bottom:10px;width:10px;height:auto}
+  .learn-app .st{flex-direction:row;text-align:left;align-items:center;gap:12px}
+  .learn-app .st i{margin:0;flex:none}
+  .learn-app .st span{display:flex;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.learn-app .bar div{transition:none}}

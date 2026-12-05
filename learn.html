@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Day Trade Trainer — Learn to Day Trade (Practice Only)</title>
+<meta name="description" content="A free, client-side practice tool for total beginners: a position-size calculator, an illustrative trade chart, the 8-step skill line, a simplified odds demo, US market hours in your local time, and a glossary. Practice only — not financial advice.">
+<link rel="canonical" href="https://easyexplain.org/learn">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#262624">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/learn.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NZ Compare 2026">
+<meta property="og:title" content="Day Trade Trainer — Learn to Day Trade (Practice Only)">
+<meta property="og:description" content="Practise one complete day trade from start to finish with pretend money. A position-size calculator, trade chart, 8-step skill line, odds demo, market hours and glossary — client-side only, no real money.">
+<meta property="og:url" content="https://easyexplain.org/learn">
+<meta property="og:image" content="https://easyexplain.org/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Day Trade Trainer — Learn to Day Trade (Practice Only)">
+<meta name="twitter:description" content="Practise one complete day trade from start to finish with pretend money.">
+<meta name="twitter:image" content="https://easyexplain.org/assets/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "NZ Compare 2026", "item": "https://easyexplain.org/" },
+    { "@type": "ListItem", "position": 2, "name": "Day Trade Trainer", "item": "https://easyexplain.org/learn" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c6 4 2 10 6 12-4 1-6-1-7-4 0 5 3 7 1 12-1-4-3-5-3-9-2 3-1 6-4 8 1-5 2-7 0-11-3 2-3 5-6 6 2-4 4-5 5-9-3 1-4 3-7 3 3-3 5-3 7-6-2 0-4 1-6 0 3-1 4-3 7-3-1-2-3-2-4-4 3 0 4 1 6 3 0-3-1-4 0-7 1 3 2 4 2 7 2-1 3-3 3-5 1 2 0 4-1 6 3 0 5-1 7-3-1 3-3 4-6 4z" fill="#ffb067"/></svg>
+      <span>NZ Compare<span class="year">26</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/#results-anchor">Election results</a>
+      <a href="/#matrix-anchor">Compare parties</a>
+      <a href="learn">Day Trade Trainer</a>
+    </nav>
+    <a class="header-cta" href="/">Home</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+    <a href="/#results-anchor">Election results</a>
+    <a href="/#matrix-anchor">Compare parties</a>
+    <a href="learn">Day Trade Trainer</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="learn-app">
+
+<header class="band">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>Day Trade Trainer</h1>
+<p class="lede">Practise one complete day trade from start to finish with pretend money. Change the numbers and watch the plan redraw.</p>
+</div>
+<span class="pill"><span class="dot"></span>Practice only. The example is the TSLA trade from the skill pack's README.</span>
+</div>
+<div class="hero">
+<div class="fig" id="chartBox"><svg id="chart" role="img" aria-label="Practice trade chart"></svg></div>
+<form class="calc" id="calc" autocomplete="off">
+<div class="grid2">
+<label for="acct">Account size ($)<input id="acct" type="number" min="0" step="100" value="5000"></label>
+<label for="maxLoss">Most you'll lose ($)<input id="maxLoss" type="number" min="1" step="5" value="50"></label>
+<label for="orHigh">Range high<small>first 15 minutes</small><input id="orHigh" type="number" step="0.01" value="362.18"></label>
+<label for="orLow">Range low<small>first 15 minutes</small><input id="orLow" type="number" step="0.01" value="354.47"></label>
+<label for="entry">Buy price<input id="entry" type="number" step="0.01" value="364.18"></label>
+<label for="stopRule">Stop-loss<select id="stopRule"><option value="mid">Middle of range</option><option value="low">Bottom of range</option><option value="pct1">1% below buy</option><option value="pct2">2% below buy</option></select></label>
+<label for="tgt">Target<select id="tgt"><option value="1">1 × risk (1R)</option><option value="1.5">1.5 × risk</option><option value="2">2 × risk (2R)</option></select></label>
+<label for="cash">Keep in cash (%)<input id="cash" type="number" min="0" max="90" step="5" value="10"></label>
+</div>
+<div class="res">
+<div class="note">You would buy</div>
+<div class="big" id="shares">8 shares</div>
+<div class="rows" id="rows"></div>
+</div>
+<div class="verdict" id="verdict"></div>
+<div class="note">Sizing follows the trader-budget skill's rules: whichever limit allows the fewest shares wins.</div>
+</form>
+</div>
+</div>
+</header>
+
+<section class="band alt">
+<div class="wrap">
+<h2>The line: eight skills, one trade</h2>
+<p>Each stop on the line is a skill. Tap a stop to see what it does in plain words and what to type to Claude.</p>
+<div class="metro" id="metro"></div>
+<div class="side" id="side"></div>
+<div class="card" id="card"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap sim">
+<div>
+<h2>Time Machine, simplified</h2>
+<p>Before you buy, replay the rest of the day many times with random price moves and count how often you'd hit the target or the stop first. The real skill uses the stock's own recent 5-minute candles. This one uses a coin-flip walk, just to show the idea.</p>
+<label for="vol">How jumpy the stock is<small>average move per 5 minutes, %</small><input id="vol" type="number" min="0.05" max="2" step="0.05" value="0.35"></label>
+<p style="margin-top:12px"><button type="button" id="runSim">Replay 5,000 days</button></p>
+</div>
+<div>
+<div class="bar" id="simBar" aria-live="polite"></div>
+<div class="legend"><span style="--c:var(--green)">Target first</span><span style="--c:var(--red)">Stop first</span><span style="--c:#9a978c">Neither, sold at 3:55 pm</span></div>
+<p id="simText" style="margin-top:12px"></p>
+<p class="note">Close to 50/50 is normal. The skill pack's own TSLA example came out at about 29% target, 26% stop and 45% neither. A good-looking chart doesn't change the odds much.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>When the US market is open, in your time</h2>
+<p>These skills trade US stocks, which open at 9:30 am and close at 4:00 pm New York time. Here's today in your local time, daylight saving included.</p>
+<div class="clock" id="clock"></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Words you'll see</h2>
+<dl class="gloss" id="gloss"></dl>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>Ground rules before real money</h2>
+<ul class="rules">
+<li>Use paper trading (pretend money) for weeks first. The broker skill defaults to it.</li>
+<li>Decide your stop before you buy, and never move it further away.</li>
+<li>Only trade money you can afford to lose completely.</li>
+<li>Most beginner day traders lose money. The odds above are close to a coin flip, and costs make it worse.</li>
+<li>Claude explains and checks your plan. It isn't a financial adviser, and you make the decision.</li>
+</ul>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="footer-disclaimer">This page is an independent, educational practice tool — not financial advice, not a recommendation to trade, and not affiliated with any broker or exchange. Everything here is illustrative and client-side; no real money, live quotes, or data leaves your browser.</p>
+    <p><a href="/">← Back to NZ Compare 2026</a></p>
+  </div>
+</footer>
+
+<a class="mode-switcher" href="/">🗳️ Switch to Election Compare</a>
+
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="js/learn.js"></script>
+</body>
+</html>
