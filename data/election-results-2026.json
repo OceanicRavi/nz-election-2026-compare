@@ -38,8 +38,8 @@
   "coalition": {
     "status": "unresolved",
     "statusLabel": "Recounts confirm Labour wins — National still needs TOP, talks unresolved",
-    "asOf": "2026-12-06",
-    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. Progress has been slow: Luxon and TOP leader Qiulae Wong met once, on 29 November, and hadn't met in person again as of early December; there have been no talks at all yet between NZ First and TOP. National sought judicial recounts in Wairarapa and Hamilton East — the two seats it lost to Labour on wafer-thin margins — but both were completed on 5 December and Labour held both (Wairarapa by 71 votes, Hamilton East by 189), so the coalition stays at 65 seats and still needs TOP. The writ is expected to be returned on 7 December. The Spinoff reported on 4 December that no deal looks likely before Christmas, and a poll found nearly half the country would rather have a second election than sit out the stalemate.",
+    "asOf": "2026-12-10",
+    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. Progress has been slow: Luxon and TOP leader Qiulae Wong met once, on 29 November, and hadn't met in person again as of early December; there have been no talks at all yet between NZ First and TOP. National sought judicial recounts in Wairarapa and Hamilton East — the two seats it lost to Labour on wafer-thin margins — but both were completed on 5 December and Labour held both (Wairarapa by 71 votes, Hamilton East by 189), so the coalition stays at 65 seats and still needs TOP. The writ is expected to be returned on 7 December. The Spinoff reported on 4 December that no deal looks likely before Christmas, and a poll found nearly half the country would rather have a second election than sit out the stalemate. On 6-7 December Luxon announced he would hold the Finance portfolio himself as caretaker minister after five ministers left (including Finance Minister Nicola Willis, who lost her seat), and said he would love to have a deal done by Christmas. Acting ministers can run day-to-day business but cannot make significant new decisions.",
     "mvp": {
       "partyId": "top",
       "personName": "Qiulae Wong",
@@ -76,7 +76,7 @@
       {
         "portfolio": "Finance",
         "status": "Contested",
-        "note": "ACT's David Seymour wants it; National says it'll stay with a National MP."
+        "note": "ACT's David Seymour wants it; National says it'll stay with a National MP. Luxon is holding Finance himself as caretaker minister until a new government is formed."
       },
       {
         "portfolio": "Foreign Affairs",
@@ -129,6 +129,10 @@
       {
         "date": "2026-12-05",
         "text": "Judicial recounts finish: Labour's Kieran McAnulty holds Wairarapa (margin trimmed from 81 to 71 votes) and Georgie Dansey holds Hamilton East (lead grows from 173 to 189). National-ACT-NZ First stay on 65 seats, so TOP remains essential. The writ is expected to be returned on 7 December."
+      },
+      {
+        "date": "2026-12-07",
+        "text": "Luxon appoints himself caretaker Finance Minister as five ministers depart after the final results; he says he would love a deal done by Christmas."
       }
     ],
     "sources": [
@@ -175,6 +179,14 @@
       {
         "label": "RNZ — Labour retains Wairarapa and Hamilton East following recounts",
         "url": "https://www.rnz.co.nz/news/politics_election-2026/3028008/labour-retains-wairarapa-and-hamilton-east-electorates-following-recounts"
+      },
+      {
+        "label": "1News — Luxon steps in as acting finance minister",
+        "url": "https://1news.co.nz/2026/12/06/luxon-steps-in-as-acting-finance-minister-as-five-ministers-depart/"
+      },
+      {
+        "label": "The Spinoff — Luxon appoints Luxon as caretaker finance minister",
+        "url": "https://thespinoff.co.nz/politics/07-12-2026/luxon-appoints-luxon-as-caretaker-finance-minister-among-other-appointments"
       }
     ]
   }
