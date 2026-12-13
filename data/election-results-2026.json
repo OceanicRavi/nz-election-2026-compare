@@ -37,9 +37,9 @@
   ],
   "coalition": {
     "status": "unresolved",
-    "statusLabel": "Recounts confirm Labour wins — National still needs TOP, talks unresolved",
-    "asOf": "2026-12-10",
-    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. Progress has been slow: Luxon and TOP leader Qiulae Wong met once, on 29 November, and hadn't met in person again as of early December; there have been no talks at all yet between NZ First and TOP. National sought judicial recounts in Wairarapa and Hamilton East — the two seats it lost to Labour on wafer-thin margins — but both were completed on 5 December and Labour held both (Wairarapa by 71 votes, Hamilton East by 189), so the coalition stays at 65 seats and still needs TOP. The writ is expected to be returned on 7 December. The Spinoff reported on 4 December that no deal looks likely before Christmas, and a poll found nearly half the country would rather have a second election than sit out the stalemate. On 6-7 December Luxon announced he would hold the Finance portfolio himself as caretaker minister after five ministers left (including Finance Minister Nicola Willis, who lost her seat), and said he would love to have a deal done by Christmas. Acting ministers can run day-to-day business but cannot make significant new decisions.",
+    "statusLabel": "Talks move into policy detail — bottom trawling emerges as NZ First–TOP hurdle, still unresolved",
+    "asOf": "2026-12-13",
+    "summary": "National is trying to form government with ACT and NZ First, but the three fall one seat short of a majority. The Opportunity Party (TOP), in Parliament for the first time with 7 seats, holds the balance of power — and can only deliver a majority to the right-leaning bloc, not the left. Progress has been slow: Luxon and TOP leader Qiulae Wong met once, on 29 November, and hadn't met in person again as of early December; there have been no talks at all yet between NZ First and TOP. National sought judicial recounts in Wairarapa and Hamilton East — the two seats it lost to Labour on wafer-thin margins — but both were completed on 5 December and Labour held both (Wairarapa by 71 votes, Hamilton East by 189), so the coalition stays at 65 seats and still needs TOP. The writ is expected to be returned on 7 December. The Spinoff reported on 4 December that no deal looks likely before Christmas, and a poll found nearly half the country would rather have a second election than sit out the stalemate. On 6-7 December Luxon announced he would hold the Finance portfolio himself as caretaker minister after five ministers left (including Finance Minister Nicola Willis, who lost her seat), and said he would love to have a deal done by Christmas. Acting ministers can run day-to-day business but cannot make significant new decisions. As of 11-13 December, talks have moved into the 'nitty-gritty' of policy: National and ACT have largely worked through their differences, but bottom trawling has emerged as a likely hurdle between NZ First and TOP, which still haven't formally met. Wong said TOP MPs and staff have met National counterparts several times, and over the weekend of 12-13 December she spoke by phone to Luxon (to recap the week and plan the next) and to Seymour (they plan to meet in person later this week); her spokesperson said there were no other leader-to-leader conversations, and NZ First wasn't mentioned. Party staff are reported to have met through the weekend. Luxon dismissed claims of slow progress as 'utter rubbish and total fabrication'. No agreement has been announced.",
     "mvp": {
       "partyId": "top",
       "personName": "Qiulae Wong",
@@ -70,6 +70,10 @@
       {
         "title": "Te Tiriti commitment and the Treaty Principles Bill",
         "description": "Wong has named a genuine commitment to Te Tiriti o Waitangi as a foundational, non-negotiable condition for TOP's support, and wants any revived version of ACT's Treaty Principles Bill (defeated at its second reading in 2025) opposed — a direct tension with ACT's long-running push on the issue."
+      },
+      {
+        "title": "Bottom trawling: NZ First vs TOP",
+        "description": "TOP wants bottom trawling phased out; NZ First is reported to be at odds with that, and the two parties have yet to formally sit down. Reported on 11 December as a looming hurdle."
       }
     ],
     "portfolios": [
@@ -133,6 +137,14 @@
       {
         "date": "2026-12-07",
         "text": "Luxon appoints himself caretaker Finance Minister as five ministers depart after the final results; he says he would love a deal done by Christmas."
+      },
+      {
+        "date": "2026-12-11",
+        "text": "Coalition talks move into policy detail; bottom trawling emerges as a potential sticking point between NZ First and TOP, who have yet to formally meet. Wong says TOP has met National counterparts several times; Luxon rejects criticism of slow progress as 'utter rubbish and total fabrication'."
+      },
+      {
+        "date": "2026-12-13",
+        "text": "Wong speaks by phone with Luxon and Seymour over the weekend and plans to meet Seymour in person later in the week; no leader-to-leader contact with NZ First. Staff-level talks continue through the weekend, and TOP's caucus meets Tuesday."
       }
     ],
     "sources": [
@@ -187,6 +199,14 @@
       {
         "label": "The Spinoff — Luxon appoints Luxon as caretaker finance minister",
         "url": "https://thespinoff.co.nz/politics/07-12-2026/luxon-appoints-luxon-as-caretaker-finance-minister-among-other-appointments"
+      },
+      {
+        "label": "1News — coalition talks into 'nitty-gritty', bottom trawling looms as hurdle (11 Dec)",
+        "url": "https://1news.co.nz/2026/12/11/coalition-talks-into-nitty-gritty-bottom-trawling-looms-as-hurdle"
+      },
+      {
+        "label": "1News — Opportunity in weekend talks with Luxon and Seymour (13 Dec)",
+        "url": "https://www.1news.co.nz/2026/12/13/opportunity-in-weekend-talks-with-luxon-and-seymour/"
       }
     ]
   }
