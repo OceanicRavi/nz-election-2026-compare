@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T22:58:38.971Z",
+  "generatedAt": "2026-12-17T05:29:48.147Z",
   "parties": [
     {
       "id": "national",
       "name": "National",
       "url": "https://www.national.org.nz/plan",
       "status": "unchanged",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
       "lastChanged": "2026-11-16T05:57:23.758Z"
     },
     {
@@ -14,48 +14,48 @@
       "name": "Labour",
       "url": "https://www.labour.org.nz/our-policies/",
       "status": "unchanged",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
       "lastChanged": "2026-11-02T05:36:47.240Z"
     },
     {
       "id": "green",
       "name": "Green",
       "url": "https://2026-nzgreens.nationbuilder.com/policy",
-      "status": "error",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
-      "lastChanged": "2026-11-22T23:29:03.130Z"
+      "status": "changed",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
+      "lastChanged": "2026-12-17T05:29:40.558Z"
     },
     {
       "id": "act",
       "name": "ACT",
       "url": "https://www.act.org.nz/policies",
       "status": "unchanged",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
       "lastChanged": "2026-10-21T23:09:05.647Z"
     },
     {
       "id": "nzfirst",
       "name": "NZ First",
       "url": "https://www.nzfirst.nz/news",
-      "status": "error",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
+      "status": "unchanged",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
       "lastChanged": "2026-11-22T23:29:03.130Z"
     },
     {
       "id": "maori",
       "name": "Te Pāti Māori",
       "url": "https://www.maoriparty.org.nz/policy",
-      "status": "error",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
+      "status": "unchanged",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
       "lastChanged": "2026-11-22T23:29:03.130Z"
     },
     {
       "id": "top",
       "name": "The Opportunity Party",
       "url": "https://www.opportunity.org.nz/policy",
-      "status": "error",
-      "lastChecked": "2026-12-16T22:58:34.657Z",
-      "lastChanged": "2026-11-22T23:29:03.130Z"
+      "status": "changed",
+      "lastChecked": "2026-12-17T05:29:40.558Z",
+      "lastChanged": "2026-12-17T05:29:40.558Z"
     }
   ]
 }
