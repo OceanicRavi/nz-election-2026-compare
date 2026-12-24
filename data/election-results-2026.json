@@ -12,91 +12,17 @@
   "specialVotes": 484865,
   "headline": "Labour won the party vote. National won more seats. Nobody has a majority without The Opportunity Party.",
   "parties": [
-    {
-      "id": "labour",
-      "votePct": 29.88,
-      "votePctConfidence": "confirmed",
-      "seats": 36,
-      "electorateSeats": 22,
-      "listSeats": 14,
-      "bloc": "left"
-    },
-    {
-      "id": "national",
-      "votePct": 28.35,
-      "votePctConfidence": "confirmed",
-      "seats": 40,
-      "electorateSeats": 40,
-      "listSeats": 0,
-      "bloc": "right"
-    },
-    {
-      "id": "green",
-      "votePct": 14.1,
-      "votePctConfidence": "confirmed",
-      "seats": 17,
-      "electorateSeats": 3,
-      "listSeats": 14,
-      "bloc": "left"
-    },
-    {
-      "id": "act",
-      "votePct": 10.5,
-      "votePctConfidence": "estimated",
-      "seats": 13,
-      "electorateSeats": 1,
-      "listSeats": 12,
-      "bloc": "right"
-    },
-    {
-      "id": "nzfirst",
-      "votePct": 9.8,
-      "votePctConfidence": "confirmed",
-      "seats": 12,
-      "electorateSeats": 0,
-      "listSeats": 12,
-      "bloc": "right"
-    },
-    {
-      "id": "top",
-      "votePct": 6.1,
-      "votePctConfidence": "confirmed",
-      "seats": 7,
-      "electorateSeats": 0,
-      "listSeats": 7,
-      "bloc": "kingmaker"
-    },
-    {
-      "id": "maori",
-      "votePct": 0.9,
-      "votePctConfidence": "estimated",
-      "seats": 5,
-      "electorateSeats": 5,
-      "listSeats": 0,
-      "bloc": "left"
-    }
+    { "id": "labour", "votePct": 29.88, "votePctConfidence": "confirmed", "seats": 36, "electorateSeats": 22, "listSeats": 14, "bloc": "left" },
+    { "id": "national", "votePct": 28.35, "votePctConfidence": "confirmed", "seats": 40, "electorateSeats": 40, "listSeats": 0, "bloc": "right" },
+    { "id": "green", "votePct": 14.1, "votePctConfidence": "confirmed", "seats": 17, "electorateSeats": 3, "listSeats": 14, "bloc": "left" },
+    { "id": "act", "votePct": 10.5, "votePctConfidence": "estimated", "seats": 13, "electorateSeats": 1, "listSeats": 12, "bloc": "right" },
+    { "id": "nzfirst", "votePct": 9.8, "votePctConfidence": "confirmed", "seats": 12, "electorateSeats": 0, "listSeats": 12, "bloc": "right" },
+    { "id": "top", "votePct": 6.1, "votePctConfidence": "confirmed", "seats": 7, "electorateSeats": 0, "listSeats": 7, "bloc": "kingmaker" },
+    { "id": "maori", "votePct": 0.9, "votePctConfidence": "estimated", "seats": 5, "electorateSeats": 5, "listSeats": 0, "bloc": "left" }
   ],
   "blocs": [
-    {
-      "id": "right",
-      "label": "Incumbent coalition (National + ACT + NZ First)",
-      "partyIds": [
-        "national",
-        "act",
-        "nzfirst"
-      ],
-      "seats": 65
-    },
-    {
-      "id": "left",
-      "label": "Opposition bloc (Labour + Green + Te Pāti Māori)",
-      "partyIds": [
-        "labour",
-        "green",
-        "maori"
-      ],
-      "seats": 58
-    }
+    { "id": "right", "label": "Incumbent coalition (National + ACT + NZ First)", "partyIds": ["national", "act", "nzfirst"], "seats": 65 },
+    { "id": "left", "label": "Opposition bloc (Labour + Green + Te Pāti Māori)", "partyIds": ["labour", "green", "maori"], "seats": 58 }
   ],
   "kingmaker": {
     "partyId": "top",
@@ -105,27 +31,9 @@
     "mathNote": "Right bloc + TOP = 72 seats (a clear majority). Left bloc + TOP = 65 seats (still one short). TOP can only hand a majority to the right — despite Luxon having repeatedly ruled out working with TOP before the election."
   },
   "nightToFinalChanges": [
-    {
-      "electorate": "Wairarapa",
-      "from": "national",
-      "to": "labour",
-      "margin": 81,
-      "note": "Flipped to Labour's Kieran McAnulty from National's Mike Butterick on specials; a recount has been floated given the margin."
-    },
-    {
-      "electorate": "Hamilton East",
-      "from": "national",
-      "to": "labour",
-      "margin": 173,
-      "note": "Flipped to Labour's Georgie Dansey from National's Ryan Hamilton; election-night margin was 456 before specials narrowed it."
-    },
-    {
-      "electorate": "Wellington Bays",
-      "from": "labour",
-      "to": "green",
-      "margin": 1610,
-      "note": "Green's Julie Anne Genter overtook Labour's Craig Renney, who led by 140 on election night."
-    }
+    { "electorate": "Wairarapa", "from": "national", "to": "labour", "margin": 81, "note": "Flipped to Labour's Kieran McAnulty from National's Mike Butterick on specials; a recount has been floated given the margin." },
+    { "electorate": "Hamilton East", "from": "national", "to": "labour", "margin": 173, "note": "Flipped to Labour's Georgie Dansey from National's Ryan Hamilton; election-night margin was 456 before specials narrowed it." },
+    { "electorate": "Wellington Bays", "from": "labour", "to": "green", "margin": 1610, "note": "Green's Julie Anne Genter overtook Labour's Craig Renney, who led by 140 on election night." }
   ],
   "coalition": {
     "status": "unresolved",
