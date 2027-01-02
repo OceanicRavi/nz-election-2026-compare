@@ -1,37 +1,37 @@
 {
   "national": {
     "hash": "4c0cdc11398f8fe4aab1a06c2be3169b08ae7d2e96554e63a2b404a079b1d0f3",
-    "lastChecked": "2027-01-02T02:32:46.326Z",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
     "lastChanged": "2026-11-16T05:57:23.758Z"
   },
   "labour": {
     "hash": "d00849eb5f4d1e762c542ba6d75ffc016701edea66a2a3a950a9f3b7b593ad0c",
-    "lastChecked": "2027-01-02T02:32:46.326Z",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
     "lastChanged": "2026-11-02T05:36:47.240Z"
   },
   "green": {
     "hash": "477be6a3fe7b16b5406ca17e07bb02b6881906cde4ed9a46f7257bece7afa0eb",
-    "lastChecked": "2026-12-31T20:50:41.469Z",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
     "lastChanged": "2026-12-26T18:43:20.198Z"
   },
   "act": {
     "hash": "ac7881521bd3cd45c81f3f7193d6751f772b843269d7d6ab9cff31ee9e440152",
-    "lastChecked": "2027-01-02T02:32:46.326Z",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
     "lastChanged": "2026-10-21T23:09:05.647Z"
   },
   "nzfirst": {
-    "hash": "7ffc6a136c577dc678f60b80b35d5a0eb75ee5a18e3bcb11cf56ec372594bc30",
-    "lastChecked": "2026-12-31T20:50:41.469Z",
-    "lastChanged": "2026-11-22T23:29:03.130Z"
+    "hash": "12d5c57499d1e4b6825dccd1a5f1154051bd7eef58c0f528461a91af04b37126",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
+    "lastChanged": "2027-01-02T11:15:06.294Z"
   },
   "maori": {
     "hash": "f1d81228bf74eb84c051450874933e6c13aa5abac8f3fa51a4dead15d931d626",
-    "lastChecked": "2026-12-31T20:50:41.469Z",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
     "lastChanged": "2026-11-22T23:29:03.130Z"
   },
   "top": {
     "hash": "39d7a90d65769a23527e244289af251244363c40798ce84e8d463618b1005b1d",
-    "lastChecked": "2026-12-31T20:50:41.469Z",
+    "lastChecked": "2027-01-02T11:15:06.294Z",
     "lastChanged": "2026-12-17T05:29:40.558Z"
   }
 }
